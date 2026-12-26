@@ -1,0 +1,7 @@
+node_modules/
+.firebase/
+firebase-debug.log
+*.log
+.claude/
+.DS_Store
+Thumbs.db

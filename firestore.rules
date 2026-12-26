@@ -1,0 +1,28 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function owner(uid) { return request.auth != null && request.auth.uid == uid; }
+    function validRecord(docId) {
+      let d = request.resource.data;
+      return (
+        docId == 'prefs' && d.keys().hasOnly(['kind','payload','updatedAt']) &&
+        d.kind == 'prefs' && d.payload is string && d.payload.size() <= 16000
+      ) || (
+        docId.matches('annotation-[A-Z0-9]+-[A-Z0-9]+-[0-9]+-[0-9]+') &&
+        d.keys().hasOnly(['kind','payload','updatedAt']) &&
+        d.kind == 'annotation' && d.payload is string && d.payload.size() <= 20000
+      ) || (
+        docId.matches('read-[A-Z0-9]+-[A-Z0-9]+-[0-9]+') &&
+        d.keys().hasOnly(['kind','entries','updatedAt']) &&
+        d.kind == 'read' && d.entries is map && d.entries.size() <= 250
+      );
+    }
+    match /users/{uid}/sync/{docId} {
+      allow read: if owner(uid);
+      allow create, update: if owner(uid) && validRecord(docId) &&
+        request.resource.data.updatedAt == request.time;
+      allow delete: if owner(uid);
+    }
+    match /{document=**} { allow read, write: if false; }
+  }
+}

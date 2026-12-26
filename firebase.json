@@ -1,0 +1,13 @@
+{
+  "hosting": {
+    "public": "public",
+    "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
+    "headers": [
+      {"source":"/bible/v1/**","headers":[{"key":"Cache-Control","value":"public,max-age=31536000,immutable"}]},
+      {"source":"/{index.html,sw.js,app.js,bible-data.js,cloud-sync.js,sync-model.js,firebase-config.js,style.css}","headers":[{"key":"Cache-Control","value":"no-cache"}]},
+      {"source":"**","headers":[{"key":"X-Content-Type-Options","value":"nosniff"},{"key":"Referrer-Policy","value":"strict-origin-when-cross-origin"}]}
+    ],
+    "rewrites": [{"source":"/","destination":"/login.html"},{"source":"**","destination":"/index.html"}]
+  },
+  "firestore": {"rules":"firestore.rules","indexes":"firestore.indexes.json"}
+}

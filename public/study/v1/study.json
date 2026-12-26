@@ -1,0 +1,304 @@
+{
+  "_aviso": "Notas de estudo escritas originalmente para o Hábito Novo. Não reproduzem texto de outras obras.",
+  "GEN:1": {
+    "intro": "Gênesis começa antes de qualquer outra coisa existir. Não há disputa com outros deuses nem criação por acaso: tudo nasce da palavra de Deus.\n\nRepare no ritmo do capítulo. Cada dia tem uma ordem, uma obra e um fim, e o texto repete a frase “e Deus viu que era bom” ao longo do caminho.",
+    "notes": [
+      {
+        "verse": 1,
+        "title": "Antes de tudo",
+        "text": "O primeiro versículo afirma que Deus existia antes do tempo e do espaço. Ele não é um personagem dentro da criação; é a origem de tudo."
+      },
+      {
+        "verse": 26,
+        "title": "Feitos à imagem",
+        "text": "O ser humano é apresentado como criado à imagem de Deus. Isso traz dignidade e responsabilidade: cuidar da terra como quem representa o cuidado de Deus, e não explorá-la sem limite."
+      }
+    ],
+    "curiosity": {
+      "title": "Seis vezes “era bom”",
+      "text": "Ao longo dos dias, o texto diz que Deus viu que era bom, e isso se repete seis vezes. No sexto dia, depois que o ser humano é criado, a avaliação muda para “muito bom”."
+    }
+  },
+  "GEN:3": {
+    "intro": "Até aqui tudo é harmonia. No capítulo 3 aparece uma voz que questiona a palavra de Deus, e o ser humano escolhe desconfiar dele.\n\nAs consequências atingem a relação entre o casal, o trabalho e a própria terra. Mesmo assim, o capítulo termina com uma promessa e com a misericórdia de Deus, que faz roupas para o casal antes de os enviar para fora do jardim.",
+    "notes": [
+      {
+        "verse": 15,
+        "title": "A primeira promessa",
+        "text": "Esse versículo costuma ser lido como a primeira promessa de vitória sobre o mal. Fala de uma descendência da mulher que feriria a cabeça da serpente. Muitos leitores cristãos veem aqui o início de uma história que chega a Jesus."
+      }
+    ],
+    "curiosity": {
+      "title": "Escondidos entre as árvores",
+      "text": "A primeira reação humana depois da queda é esconder-se. O texto mostra vergonha e medo, algo que continua acontecendo: a gente se afasta de Deus e tenta se cobrir sozinho."
+    }
+  },
+  "PSA:23": {
+    "intro": "Este é um dos salmos mais conhecidos, e a imagem é simples: Deus como pastor. Quem conhece ovelhas sabe o quanto elas dependem de alguém para achar água, pasto e segurança.\n\nO salmo vai do cuidado do dia a dia ao vale mais escuro, e termina com a mesa posta e a casa de Deus.",
+    "notes": [
+      {
+        "verse": 1,
+        "title": "O meu pastor",
+        "text": "O salmista não diz “o Senhor é um pastor”, e sim “o meu pastor”. A fé descrita aqui é pessoal, mesmo quando a comunidade canta junto."
+      },
+      {
+        "verse": 4,
+        "title": "Vale de sombra",
+        "text": "O ponto do versículo não é a ausência de vales, mas a presença de quem caminha junto. “Não temerei mal algum” é a resposta da confiança no meio do perigo."
+      }
+    ],
+    "curiosity": {
+      "title": "Vara e cajado",
+      "text": "O pastor usava a vara para defender o rebanho e o cajado para guiar e resgatar as ovelhas. Por isso o salmo diz que esses instrumentos consolam: são sinais de proteção ativa."
+    }
+  },
+  "EST:1": {
+    "intro": "Ester começa num palácio, não num templo. O rei Assuero reina sobre um império enorme, e o livro mostra como decisões de poder afetam pessoas comuns.\n\nO nome de Deus não aparece neste capítulo, mas as escolhas feitas aqui preparam o caminho do que vem nos próximos capítulos.",
+    "notes": [
+      {
+        "verse": 12,
+        "title": "Uma recusa com preço",
+        "text": "A rainha Vasti se recusa a comparecer diante do rei e dos convidados. A decisão dela custa caro, e os conselheiros reagem com medo de que o exemplo se espalhe. Uma escolha pessoal ganha proporções públicas."
+      },
+      {
+        "verse": 19,
+        "title": "Uma lei que não volta atrás",
+        "text": "No império persa, os decretos do rei não podiam ser revogados. O texto usa isso para mostrar o tamanho do poder e também o problema: uma decisão tomada com pressa é difícil de desfazer."
+      }
+    ],
+    "curiosity": {
+      "title": "Sete dias de banquete",
+      "text": "A festa no palácio durou sete dias e reuniu gente de todas as classes, com bebida servida em abundância. O luxo do começo do livro contrasta com a fragilidade de quem, logo adiante, terá de decidir com coragem."
+    }
+  },
+  "LUK:19": {
+    "intro": "Zaqueu tinha dinheiro, cargo e uma reputação ruim entre o povo. O encontro com Jesus, em Jericó, começa com curiosidade e termina com uma mudança concreta de vida.\n\nO capítulo mostra que Jesus busca justamente quem parecia mais distante.",
+    "notes": [
+      {
+        "verse": 5,
+        "title": "Um convite inesperado",
+        "text": "Jesus chama Zaqueu pelo nome e diz que vai ficar em sua casa. Para muita gente, isso era escandaloso, porque os cobradores de impostos eram vistos como aliados dos romanos. O encontro muda o foco de quem estava de fora."
+      },
+      {
+        "verse": 8,
+        "title": "Reparação",
+        "text": "Zaqueu não se limita a palavras de arrependimento: oferece devolver quatro vezes mais o que tinha tirado de alguém. A mudança aparece nas atitudes."
+      }
+    ],
+    "curiosity": {
+      "title": "Por que subir numa árvore?",
+      "text": "Zaqueu era de baixa estatura, e subir numa figueira-brava (sicômoro) era a saída prática para ver por cima da multidão. Ele não se escondia: queria ver Jesus. Essa curiosidade abriu a porta para o encontro."
+    }
+  },
+  "1SA:16": {
+    "intro": "Saul foi rejeitado por Deus, e Samuel recebe a tarefa de escolher outro rei. A escolha não segue a lógica de quem parece mais forte ou mais digno aos olhos humanos.\n\nO capítulo mostra a diferença entre o que as pessoas percebem e o que Deus avalia.",
+    "notes": [
+      {
+        "verse": 7,
+        "title": "Aparência e coração",
+        "text": "Samuel se impressiona com Eliabe, pensando que ele é o escolhido por causa da altura e da aparência. Deus corrige a visão: o ser humano olha para o exterior, mas o Senhor olha para o coração."
+      },
+      {
+        "verse": 11,
+        "title": "O mais novo",
+        "text": "Davi nem estava entre os filhos apresentados a Samuel. Estava cuidando das ovelhas. Deus escolhe alguém que ainda nem é considerado para a tarefa."
+      }
+    ],
+    "curiosity": {
+      "title": "Do campo ao palácio",
+      "text": "Davi passa do cuidado das ovelhas para a música que acalma Saul, e depois para a vitória contra Golias. A unção do capítulo 16 é o começo dessa história, mas ainda não o coloca no trono. Ser escolhido e assumir a função são etapas diferentes."
+    }
+  },
+  "EXO:1": {
+    "intro": "Depois da morte de José, o povo de Israel cresce no Egito e passa a ser visto como ameaça. O livro conta a libertação da escravidão, a aliança no Sinai e a construção do tabernáculo. Deus se revela como quem ouve o clamor do povo e cumpre o que prometeu."
+  },
+  "LEV:1": {
+    "intro": "Levítico explica como o povo deve viver em santidade diante de Deus, com regras sobre sacrifícios, sacerdotes, pureza e festas. Muitas dessas leis tratam de como lidar com a distância entre o santo e o humano. Lê-lo com atenção ajuda a entender o cuidado de Deus com a comunidade."
+  },
+  "NUM:1": {
+    "intro": "O nome vem dos recenseamentos do povo. O livro acompanha a travessia do deserto, da partida do Sinai até as margens do Jordão. Mostra como a desconfiança atrasa a promessa e como a fidelidade de Deus continua."
+  },
+  "DEU:1": {
+    "intro": "Moisés fala ao povo às vésperas da entrada em Canaã, relembrando a caminhada e reafirmando a aliança. O livro é um discurso de despedida, cheio de apelos a amar e obedecer a Deus. Muitos temas dele voltam em todo o restante da Bíblia."
+  },
+  "JOS:1": {
+    "intro": "Depois de Moisés, Josué lidera o povo na entrada e na conquista de Canaã. O livro mostra a fidelidade de Deus ao cumprir a promessa e a importância de lembrar e obedecer à palavra. A divisão da terra entre as tribos fecha a narrativa."
+  },
+  "JDG:1": {
+    "intro": "Depois da morte de Josué, o povo entra em ciclos: esquece Deus, sofre, clama e recebe libertadores. O refrão do livro é que “não havia rei em Israel”, o que ajuda a explicar a desordem. A história mostra a necessidade de líderes que sigam a Deus."
+  },
+  "RUT:1": {
+    "intro": "Uma história pequena e delicada sobre lealdade, bondade e recomeço. Rute, moabita, escolhe ficar com Noemi, sua sogra, e acaba fazendo parte da linhagem de Davi. O livro mostra como Deus age com cuidado por meio de gestos comuns."
+  },
+  "1SA:1": {
+    "intro": "O livro começa com Ana orando por um filho e termina com a morte de Saul. Acompanha a passagem da liderança de Eli para Samuel e a formação da monarquia em Israel. Mostra a tensão entre o desejo de ter um rei e a confiança em Deus."
+  },
+  "2SA:1": {
+    "intro": "O livro narra o reinado de Davi, com suas vitórias, suas falhas e as consequências delas. Mostra a promessa feita a Davi sobre uma casa e um trono duradouros. A história revela a fidelidade de Deus e também a responsabilidade humana."
+  },
+  "1KI:1": {
+    "intro": "Salomão herda o trono de Davi e pede sabedoria a Deus. O livro mostra a glória do templo e também a queda gradual do rei, que se afasta da fidelidade. Ao final, o reino se divide em dois."
+  },
+  "2KI:1": {
+    "intro": "O livro acompanha a história dos reinos do norte e do sul, com profetas como Elias e Eliseu. Reis fiéis e infiéis se alternam até o exílio na Babilônia. A mensagem central é que as escolhas dos líderes afetam o povo inteiro."
+  },
+  "1CH:1": {
+    "intro": "Começa com uma longa lista de genealogias e depois conta a história de Davi, com foco no templo e na adoração. Escrito depois do exílio, lembra ao povo a sua identidade e a presença de Deus. A leitura ajuda a ver a história por outro ângulo."
+  },
+  "2CH:1": {
+    "intro": "Conta a história de Salomão e dos reis de Judá, com destaque para o templo e a adoração. O livro mostra que a fidelidade a Deus traz bênção e que o afastamento traz consequências. Termina com um convite a reconstruir o templo."
+  },
+  "EZR:1": {
+    "intro": "Depois do exílio, Ciro permite que o povo volte a Jerusalém e reconstrua o templo. O livro conta o retorno, a restauração da adoração e os desafios da comunidade. Mostra que Deus pode levar seu povo de volta mesmo depois de uma grande crise."
+  },
+  "NEH:1": {
+    "intro": "Neemias, copeiro do rei persa, ouve sobre a situação de Jerusalém e pede permissão para reconstruir os muros. O livro mostra oração, planejamento e liderança diante da oposição. Tem também um momento forte de leitura da lei e renovação da aliança."
+  },
+  "JOB:1": {
+    "intro": "Jó é um homem íntegro que perde tudo em pouco tempo. Seus amigos tentam explicar o sofrimento, mas o livro mostra que as respostas são mais complexas do que parecem. No fim, Deus fala com Jó e a pergunta sobre o sofrimento ganha outra profundidade."
+  },
+  "PSA:1": {
+    "intro": "Uma coletânea de 150 cânticos e orações que cobrem alegria, tristeza, louvor, dúvida e confiança. Muitos salmos foram usados pelo povo na adoração. O livro ensina que é possível falar com Deus de forma sincera sobre tudo."
+  },
+  "PRO:1": {
+    "intro": "Uma coleção de ditos curtos sobre sabedoria: como viver bem, lidar com as pessoas, o trabalho e o dinheiro. O ponto de partida é o temor do Senhor. Os provérbios não são promessas automáticas, mas orientações gerais para a vida."
+  },
+  "ECC:1": {
+    "intro": "O autor observa a vida “debaixo do sol” e percebe como muitas coisas parecem vazias. Ele não nega o valor da vida, mas mostra que a sabedoria tem limites. A conclusão é temer a Deus e viver com gratidão."
+  },
+  "SNG:1": {
+    "intro": "Um poema de amor entre dois jovens, com imagens ricas de paixão e afeto. Ao longo da história, judeus e cristãos também leram o livro como símbolo do amor entre Deus e seu povo. Vale ler primeiro como poesia de amor."
+  },
+  "ISA:1": {
+    "intro": "Isaías profetiza em um tempo de crise política em Judá. O livro mistura juízo e consolação e tem muitas promessas de paz e restauração. Muitos leitores veem nele profecias que apontam para o Messias."
+  },
+  "JER:1": {
+    "intro": "Jeremias é chamado ainda jovem e viveu os últimos anos de Judá, até a queda de Jerusalém. Sua mensagem é dura, e ele sofre rejeição por falar a verdade. O livro também contém a promessa de uma nova aliança."
+  },
+  "LAM:1": {
+    "intro": "Cinco poemas de luto pela destruição de Jerusalém. O texto não esconde a dor, e o sofrimento é expresso com sinceridade. Mesmo assim, há um fio de esperança na fidelidade de Deus."
+  },
+  "EZK:1": {
+    "intro": "Ezequiel é profeta no exílio, na Babilônia, e tem visões marcantes sobre a glória de Deus. O livro fala de juízo, mas também de restauração e de um coração novo. Muitas imagens são simbólicas e pedem atenção ao contexto."
+  },
+  "DAN:1": {
+    "intro": "Daniel e seus amigos são levados para a Babilônia e mantêm a fé em meio a um império poderoso. O livro mistura histórias de coragem com visões sobre o futuro dos reinos. A mensagem central é que Deus é soberano sobre a história."
+  },
+  "HOS:1": {
+    "intro": "Oseias é chamado a casar com uma mulher infiel, e sua vida se torna um retrato da relação entre Deus e Israel. O livro mostra a dor da traição e a insistência do amor. Fala de juízo, mas termina com um convite ao retorno."
+  },
+  "JOL:1": {
+    "intro": "Uma praga de gafanhotos serve de ponto de partida para um apelo ao arrependimento. Joel fala de um “dia do Senhor” e de uma promessa de renovação do Espírito. O livro é curto, mas muito forte."
+  },
+  "AMO:1": {
+    "intro": "Amós era pastor e cultivador de figos, e foi enviado a Israel para denunciar a injustiça social e a religião vazia. O livro mostra que Deus se importa com os pobres. Suas palavras são diretas e incômodas."
+  },
+  "OBA:1": {
+    "intro": "O menor livro do Antigo Testamento tem um único capítulo. Trata do juízo contra Edom, que se alegrou com a desgraça de seu irmão Israel. A mensagem é de justiça e de esperança para o povo de Deus."
+  },
+  "JON:1": {
+    "intro": "Jonas é enviado a Nínive, mas foge na direção oposta. A história mostra um profeta relutante e um Deus que se compadece até de inimigos. O livro termina com uma pergunta aberta sobre a misericórdia."
+  },
+  "MIC:1": {
+    "intro": "Miqueias denuncia a injustiça dos líderes e dos ricos e anuncia juízo sobre Samaria e Jerusalém. O livro também tem uma das promessas mais citadas sobre um governante que virá de Belém. O foco está na justiça, na misericórdia e na humildade."
+  },
+  "NAM:1": {
+    "intro": "Naum anuncia a queda de Nínive, a capital assíria que tinha oprimido muitos povos. É um livro de juízo, mas também de consolo para quem sofreu com a crueldade do império. A mensagem é que o opressor não tem a última palavra."
+  },
+  "HAB:1": {
+    "intro": "Habacuque faz perguntas sinceras a Deus sobre a injustiça e a violência ao seu redor. A resposta divina surpreende, e o livro termina com um dos hinos de confiança mais bonitos da Bíblia. Fé e perguntas aparecem juntas."
+  },
+  "ZEP:1": {
+    "intro": "Sofonias anuncia o “dia do Senhor” como juízo sobre Judá e outras nações. O livro também termina com uma promessa de alegria e restauração para o resto do povo. É um livro de advertência e de esperança."
+  },
+  "HAG:1": {
+    "intro": "Ageu fala a um povo que deixou de reconstruir o templo, preocupado com as próprias casas. O livro convida a pensar nas prioridades e promete a presença de Deus. A obra é retomada e o templo volta a ser construído."
+  },
+  "ZEC:1": {
+    "intro": "Zacarias profetiza ao mesmo tempo que Ageu, incentivando a reconstrução do templo. O livro tem visões simbólicas e muitas imagens sobre o futuro, incluindo a figura de um rei humilde. Vários trechos são citados no Novo Testamento."
+  },
+  "MAL:1": {
+    "intro": "O último livro do Antigo Testamento é formado por perguntas e respostas entre Deus e o povo. Malaquias denuncia a falta de respeito no culto, a injustiça e a infidelidade no casamento. Termina com a promessa de um dia de justiça."
+  },
+  "MAT:1": {
+    "intro": "Mateus apresenta Jesus como o Messias prometido, com muitas referências ao Antigo Testamento. Organiza o ensino de Jesus em grandes discursos e narra sua missão, sua morte e sua ressurreição."
+  },
+  "MRK:1": {
+    "intro": "O mais curto dos evangelhos vai direto ao ponto, com narrativas rápidas e vivas. Mostra Jesus em ação, ensinando, curando e enfrentando oposição. A narrativa caminha em direção à cruz, centro da missão."
+  },
+  "LUK:1": {
+    "intro": "Lucas escreve para alguém chamado Teófilo e procura apresentar uma narrativa organizada da vida de Jesus. Dá atenção especial aos pobres, às mulheres e aos excluídos. Também é o autor de Atos."
+  },
+  "JHN:1": {
+    "intro": "João começa com a eternidade do Verbo e segue com sinais e diálogos que revelam quem Jesus é. O livro organiza a narrativa em torno da fé: crer para ter vida. Tem uma linguagem própria e muito profunda."
+  },
+  "ACT:1": {
+    "intro": "Atos conta como o evangelho saiu de Jerusalém e chegou a Roma, pela ação do Espírito e pelo trabalho de muitos discípulos. Pedro e Paulo são protagonistas. É a continuação do livro de Lucas."
+  },
+  "ROM:1": {
+    "intro": "Paulo escreve à igreja de Roma para explicar o evangelho com calma: pecado, graça, fé e vida nova. É uma das cartas mais profundas do Novo Testamento e ajuda a entender muitas outras passagens de Paulo."
+  },
+  "1CO:1": {
+    "intro": "Paulo responde a problemas da igreja de Corinto, como divisões, imoralidade e dúvidas sobre a vida comunitária. O capítulo 13 é o famoso hino ao amor. A carta mostra como aplicar a fé no dia a dia."
+  },
+  "2CO:1": {
+    "intro": "Uma carta mais pessoal, em que Paulo fala de suas dificuldades e da relação com a igreja de Corinto. Mostra o sofrimento do apóstolo e a força de Deus na fraqueza. O tom é de defesa do ministério e de reconciliação."
+  },
+  "GAL:1": {
+    "intro": "Paulo combate a ideia de que a salvação depende de cumprir a lei e defende a liberdade em Cristo. A carta é intensa e direta. O tema central é que a fé produz um fruto de amor e de vida nova."
+  },
+  "EPH:1": {
+    "intro": "Carta escrita para explicar a grandeza do plano de Deus: a igreja como um só corpo, formado por pessoas de origens diferentes. Paulo fala das bênçãos em Cristo e de como viver de modo coerente com essa identidade."
+  },
+  "PHP:1": {
+    "intro": "Paulo escreve de uma prisão aos cristãos de Filipos, com tom de gratidão e alegria. A carta fala de humildade, de Cristo como exemplo e de contentamento em qualquer circunstância. A palavra “alegria” aparece muitas vezes."
+  },
+  "COL:1": {
+    "intro": "Paulo afirma a supremacia de Cristo sobre todas as coisas e combate desvios que diminuíam a sua importância. A carta descreve a vida nova em Cristo em termos práticos: relações, trabalho e oração."
+  },
+  "1TH:1": {
+    "intro": "Uma das cartas mais antigas de Paulo, escrita para uma igreja jovem, cheia de fé e amor. Ele fala de esperança na volta de Cristo e incentiva uma vida santa. O tom é de gratidão e encorajamento."
+  },
+  "2TH:1": {
+    "intro": "Paulo responde a dúvidas sobre a volta de Cristo e pede firmeza diante de confusões. A carta fala de perseverança e de trabalho honesto. Ajuda a manter o equilíbrio entre esperança e responsabilidade."
+  },
+  "1TI:1": {
+    "intro": "Carta de Paulo a Timóteo, jovem líder da igreja de Éfeso. Trata de orientações sobre liderança, oração, ensino e vida na comunidade. Ensina que a fé se mostra na conduta."
+  },
+  "2TI:1": {
+    "intro": "Escrita pouco antes da morte de Paulo, a carta tem tom pessoal e de despedida. Paulo pede que Timóteo seja firme, guarde o ensino recebido e continue o trabalho do evangelho."
+  },
+  "TIT:1": {
+    "intro": "Paulo orienta Tito, que estava em Creta, a organizar as igrejas e a escolher líderes. A carta fala de uma vida coerente com o evangelho em todas as idades e papéis."
+  },
+  "PHM:1": {
+    "intro": "Uma carta curta de Paulo a Filemom sobre Onésimo, um escravo que se converteu e que agora volta ao seu dono. Paulo pede acolhimento e reconciliação, com delicadeza e firmeza. É um dos textos mais pessoais do Novo Testamento."
+  },
+  "HEB:1": {
+    "intro": "Carta que mostra a superioridade de Cristo sobre os sacrifícios e os mediadores do Antigo Testamento. Encoraja cristãos cansados a perseverar na fé, lembrando exemplos de fidelidade. O autor não é identificado no texto."
+  },
+  "JAS:1": {
+    "intro": "Carta prática sobre uma fé que se mostra em atitudes: paciência, palavras, cuidado com os pobres e oração. Tiago fala de forma direta e objetiva, e ensina que fé sem obras não age."
+  },
+  "1PE:1": {
+    "intro": "Carta a cristãos espalhados por várias regiões que sofriam pressão por causa da fé. Pedro os encoraja a perseverar com esperança e a viver com bondade. A esperança viva em Cristo é um dos temas centrais."
+  },
+  "2PE:1": {
+    "intro": "Carta sobre crescimento na fé e sobre o perigo de falsos mestres. Pedro lembra a segurança das promessas de Deus e a importância de conhecer a verdade."
+  },
+  "1JN:1": {
+    "intro": "Uma carta que insiste em três pontos: Deus é luz, Deus é amor, e a fé se prova na obediência e no amor ao irmão. O texto é simples e direto, e serve para avaliar a autenticidade da fé."
+  },
+  "2JN:1": {
+    "intro": "Carta curta sobre permanecer na verdade e no amor. Alerta contra enganadores e pede que a comunidade seja fiel ao ensino recebido."
+  },
+  "3JN:1": {
+    "intro": "Carta curta a Gaio, elogiando sua hospitalidade e sua fidelidade à verdade. Também critica um líder que se opunha aos missionários, e mostra a importância de apoiar quem serve ao evangelho."
+  },
+  "JUD:1": {
+    "intro": "Carta breve que alerta contra pessoas que distorcem a graça de Deus e afastam a comunidade da fé. Judas convida à firmeza e à construção espiritual."
+  },
+  "REV:1": {
+    "intro": "Um livro de visões escrito com linguagem simbólica, para encorajar cristãos em tempos de perseguição. Mostra a soberania de Deus sobre a história e a vitória final do bem. Ler com atenção ao gênero literário ajuda a entendê-lo."
+  }
+}
