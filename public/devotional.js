@@ -76,11 +76,16 @@ export function setNote(progress, id, field, text, nowIso) {
 }
 
 // ---------- conteúdo ----------
+// Uma falha de rede não pode ficar guardada: a próxima chamada tenta de novo.
 let catalogPromise;
 export function loadCatalog(fetchImpl = globalThis.fetch) {
   catalogPromise ??= fetchImpl('/devotionals/v1/catalog.json')
     .then(r => (r.ok ? r.json() : null))
-    .catch(() => null);
+    .catch(() => null)
+    .then(catalog => {
+      if (!catalog) catalogPromise = undefined;
+      return catalog;
+    });
   return catalogPromise;
 }
 export function loadDay(id, fetchImpl = globalThis.fetch) {

@@ -96,6 +96,19 @@ test('leitor guiado e livre mostram o mesmo conteúdo e escapam HTML', () => {
   assert.match(free, /Vinde a mim/);
 });
 
+test('falha ao carregar o catálogo não fica guardada', async () => {
+  const {loadCatalog} = await import('../public/devotional.js?falha');
+  let calls = 0;
+  const fetchImpl = async () => {
+    calls++;
+    if (calls === 1) throw new Error('offline');
+    return {ok: true, json: async () => ({devotionals: [{id: 'hn-001'}]})};
+  };
+  assert.equal(await loadCatalog(fetchImpl), null);
+  assert.deepEqual((await loadCatalog(fetchImpl)).devotionals[0].id, 'hn-001');
+  assert.equal(calls, 2);
+});
+
 test('validação aceita o conteúdo bem formado e recusa referências inexistentes', () => {
   const d = {
     id: 'hn-001', dayNumber: 1, title: 'T', summary: 'S', image: null,

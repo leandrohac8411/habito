@@ -140,8 +140,7 @@ root.addEventListener('change',e=>{if(e.target.id==='book-pick'||e.target.id==='
 let devoProgress=devo.readProgress(),devoView='reader',devoId=null,devoDays={};
 const saveDevo=()=>{if(!devo.writeProgress(devoProgress))toast('O navegador não conseguiu salvar o devocional.')};
 const nowIso=()=>new Date().toISOString();
-async function fillDevoSlot(){const catalog=await devo.loadCatalog();const slot=main.querySelector('#devo-slot');if(!slot||nav!=='explore')return;slot.innerHTML=devo.exploreBlock({catalog,progress:devoProgress,bookName,edition:state.edition})}
-async function loadDevoDay(id){if(!id)return null;devoDays[id]??=await devo.loadDay(id);return devoDays[id]}
+async function loadDevoDay(id){if(!id)return null;if(devoDays[id])return devoDays[id];const day=await devo.loadDay(id);if(day)devoDays[id]=day;return day}
 // Decide o que mostrar: primeiro acesso, o que é um devocional, ou o devocional em si.
 async function paintDevo(token){
  if(token!==undefined&&token!==renderEpoch)return;
