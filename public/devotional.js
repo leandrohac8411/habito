@@ -114,11 +114,11 @@ export function exploreBlock({catalog, progress, bookName, edition}) {
   const pill = catalog.preview ? '<span class="devo-pill">Prévia · rascunho</span>' : '';
   const body = st.kind === 'all-done'
     ? '<p class="devo-muted">Você concluiu os devocionais disponíveis. Novos conteúdos serão publicados com calma.</p>'
-    : `<h3>${esc(d.title)}</h3><p class="devo-muted">${esc(passageLabel(d.mainPassage[0], bookName))} · ${d.estimatedDurationRangeMinutes[0]} a ${d.estimatedDurationRangeMinutes[1]} min</p>`;
+    : `<h3>${esc(d.title)}</h3><p class="devo-muted">${esc(passageLabel(d.mainPassage[0], bookName))}${d.readingMinutes ? ' · ' + esc(d.readingMinutes) + ' min de leitura' : ''}</p>`;
   const action = st.kind === 'all-done'
     ? `<button class="devo-btn" data-act="devo-open" data-id="${esc(d.id)}">${labels['all-done']}</button>`
     : `<button class="devo-btn" data-act="devo-start" data-id="${esc(d.id)}">${labels[st.kind]}</button>`;
-  return `<div class="devo-card">${pill}<div class="devo-eyebrow">Devocional</div>${body}${action}
+  return `<div class="devo-card">${pill}${body}${action}
     <div class="devo-journey"><div class="devo-row"><strong>Minha jornada</strong><span>${count.done} de ${count.total} concluídos</span></div>
     <div class="devo-bar"><i style="width:${(count.done / count.total) * 100}%"></i></div>
     <p class="devo-muted">${count.published} ${count.published === 1 ? 'devocional disponível' : 'devocionais disponíveis'} até agora. Você pode começar em qualquer dia do ano.</p>
@@ -127,7 +127,7 @@ export function exploreBlock({catalog, progress, bookName, edition}) {
 
 // Tela de entrada: Iniciar, Continuar ou Próximo, conforme o progresso.
 export function homeHtml(args) {
-  return `<section class="devo-page"><h2>Devocional</h2>${exploreBlock(args)}</section>`;
+  return `<section class="devo-page">${exploreBlock(args)}</section>`;
 }
 
 export function introHtml() {
