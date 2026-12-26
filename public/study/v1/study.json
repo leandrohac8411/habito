@@ -122,7 +122,23 @@
     "intro": "Moisés fala ao povo às vésperas da entrada em Canaã, relembrando a caminhada e reafirmando a aliança. O livro é um discurso de despedida, cheio de apelos a amar e obedecer a Deus. Muitos temas dele voltam em todo o restante da Bíblia."
   },
   "JOS:1": {
-    "intro": "Depois de Moisés, Josué lidera o povo na entrada e na conquista de Canaã. O livro mostra a fidelidade de Deus ao cumprir a promessa e a importância de lembrar e obedecer à palavra. A divisão da terra entre as tribos fecha a narrativa."
+    "intro": "Depois de Moisés, Josué lidera o povo na entrada e na conquista de Canaã. O livro mostra a fidelidade de Deus ao cumprir a promessa e a importância de lembrar e obedecer à palavra. A divisão da terra entre as tribos fecha a narrativa.",
+    "notes": [
+      {
+        "verse": 5,
+        "title": "Não te deixarei",
+        "text": "Deus promete estar com Josué como esteve com Moisés. A promessa é pessoal e também é para o povo inteiro."
+      },
+      {
+        "verse": 9,
+        "title": "Esforça-te e tem bom ânimo",
+        "text": "A ordem se repete como um chamado. A coragem é pedida em meio a um desafio real, não em uma situação fácil."
+      }
+    ],
+    "curiosity": {
+      "title": "A Lei na boca",
+      "text": "O texto manda que o livro da Lei não se aparte da boca de Josué. Meditar, ali, significa repetir e pensar até que a palavra molde as decisões."
+    }
   },
   "JDG:1": {
     "intro": "Depois da morte de Josué, o povo entra em ciclos: esquece Deus, sofre, clama e recebe libertadores. O refrão do livro é que “não havia rei em Israel”, o que ajuda a explicar a desordem. A história mostra a necessidade de líderes que sigam a Deus."
@@ -230,7 +246,28 @@
     "intro": "Lucas escreve para alguém chamado Teófilo e procura apresentar uma narrativa organizada da vida de Jesus. Dá atenção especial aos pobres, às mulheres e aos excluídos. Também é o autor de Atos."
   },
   "JHN:1": {
-    "intro": "João começa com a eternidade do Verbo e segue com sinais e diálogos que revelam quem Jesus é. O livro organiza a narrativa em torno da fé: crer para ter vida. Tem uma linguagem própria e muito profunda."
+    "intro": "João começa com a eternidade do Verbo e segue com sinais e diálogos que revelam quem Jesus é. O livro organiza a narrativa em torno da fé: crer para ter vida. Tem uma linguagem própria e muito profunda.",
+    "notes": [
+      {
+        "verse": 1,
+        "title": "No princípio",
+        "text": "João usa a mesma abertura da Bíblia para dizer que Jesus não começou na manjedoura. Ele já existia com Deus antes de todas as coisas."
+      },
+      {
+        "verse": 12,
+        "title": "Filhos de Deus",
+        "text": "Receber a Jesus dá o direito de ser filho de Deus. A filiação aparece como presente, e não como mérito."
+      },
+      {
+        "verse": 14,
+        "title": "Habitou entre nós",
+        "text": "O verbo grego sugere uma tenda armada no meio do povo. Deus não fica distante: arma sua morada no meio da vida humana."
+      }
+    ],
+    "curiosity": {
+      "title": "A Palavra",
+      "text": "O termo “Verbo” traduz “Logos”, que nos ambientes gregos e judaicos tinha o sentido de razão e expressão de Deus. João usa essa palavra para apresentar Jesus."
+    }
   },
   "ACT:1": {
     "intro": "Atos conta como o evangelho saiu de Jerusalém e chegou a Roma, pela ação do Espírito e pelo trabalho de muitos discípulos. Pedro e Paulo são protagonistas. É a continuação do livro de Lucas."
@@ -300,5 +337,197 @@
   },
   "REV:1": {
     "intro": "Um livro de visões escrito com linguagem simbólica, para encorajar cristãos em tempos de perseguição. Mostra a soberania de Deus sobre a história e a vitória final do bem. Ler com atenção ao gênero literário ajuda a entendê-lo."
+  },
+  "GEN:22": {
+    "intro": "Este capítulo mostra uma fé posta à prova. Deus pede a Abraão que ofereça Isaque, o filho da promessa, e o texto acompanha cada passo da caminhada até o monte.\n\nO que mais chama a atenção é o silêncio de Abraão: ele responde com obediência e confiança, sem explicar o que vai acontecer.",
+    "notes": [
+      {
+        "verse": 8,
+        "title": "Deus proverá",
+        "text": "Isaque pergunta onde está o cordeiro. Abraão responde que Deus proverá. A frase vira um dos nomes mais conhecidos de Deus na história de Israel."
+      },
+      {
+        "verse": 12,
+        "title": "Agora sei",
+        "text": "O anjo diz que agora Deus sabe que Abraão o teme. A prova não era para Deus descobrir algo, mas para revelar até onde a fé de Abraão tinha chegado."
+      },
+      {
+        "verse": 14,
+        "title": "O Senhor proverá",
+        "text": "Abraão dá ao lugar o nome de “O Senhor proverá”. O texto registra a memória do momento, para que a provisão de Deus não seja esquecida."
+      }
+    ],
+    "curiosity": {
+      "title": "Um carneiro preso",
+      "text": "O carneiro aparece preso pelos chifres em um arbusto. A provisão chega exatamente no ponto em que a obediência já estava completa."
+    }
+  },
+  "EXO:14": {
+    "intro": "O povo está entre o mar e o exército do Faraó. Não há saída pelos meios humanos, e o capítulo mostra Deus abrindo caminho onde parecia não haver nenhum.",
+    "notes": [
+      {
+        "verse": 13,
+        "title": "Não temais",
+        "text": "Moisés pede que o povo fique firme e veja o livramento do Senhor. Antes de qualquer milagre, vem a ordem de não ter medo."
+      },
+      {
+        "verse": 14,
+        "title": "O Senhor pelejará",
+        "text": "A frase ensina que a batalha não é do povo. Ele precisa apenas se manter em silêncio e confiar."
+      },
+      {
+        "verse": 21,
+        "title": "Vento forte",
+        "text": "Um vento forte sopra a noite toda e abre o mar. A natureza aparece como instrumento nas mãos de Deus."
+      }
+    ],
+    "curiosity": {
+      "title": "Do medo à canção",
+      "text": "Logo depois da travessia, Miriã toma um pandeiro e canta. O texto mostra como o livramento transforma o medo em louvor."
+    }
+  },
+  "PSA:27": {
+    "intro": "Um salmo de confiança que começa com perguntas fortes e termina com uma ordem simples: esperar no Senhor. A oração passa do medo para a segurança sem fingir que o perigo não existe.",
+    "notes": [
+      {
+        "verse": 1,
+        "title": "Luz e salvação",
+        "text": "O salmista declara que o Senhor é sua luz e sua salvação. Ele começa afirmando quem é Deus, antes de falar do que enfrenta."
+      },
+      {
+        "verse": 4,
+        "title": "Uma coisa peço",
+        "text": "O desejo central não é uma vitória específica, mas habitar na presença de Deus. A intimidade aparece como a maior necessidade da alma."
+      },
+      {
+        "verse": 14,
+        "title": "Espera no Senhor",
+        "text": "O salmo termina com uma instrução repetida: espere, tenha coragem e espere no Senhor. A espera aparece como parte da fé, não como falta de ação."
+      }
+    ],
+    "curiosity": {
+      "title": "Uma oração que muda de tom",
+      "text": "O salmo começa com perguntas de medo e termina com confiança. O movimento mostra que a oração pode levar a alma de um lugar ao outro."
+    }
+  },
+  "ISA:40": {
+    "intro": "O livro muda de tom e começa a falar de consolo. O capítulo anuncia que o sofrimento do povo tem fim e que o Deus eterno não se cansa.",
+    "notes": [
+      {
+        "verse": 1,
+        "title": "Consolai",
+        "text": "A primeira palavra é um pedido de consolo. Depois de tempos difíceis, a mensagem começa com ternura."
+      },
+      {
+        "verse": 8,
+        "title": "Permanece para sempre",
+        "text": "Tudo o que é humano murcha, mas a palavra de Deus permanece. O contraste dá estabilidade a quem está cansado."
+      },
+      {
+        "verse": 31,
+        "title": "Renovar as forças",
+        "text": "Quem espera no Senhor recebe novas forças. A imagem das asas de águia mostra uma renovação que eleva, sem tirar o cansaço da vida real."
+      }
+    ],
+    "curiosity": {
+      "title": "Voz no deserto",
+      "text": "O capítulo abre com uma voz que pede preparar o caminho no deserto. A passagem foi lida no Novo Testamento como anúncio da chegada de João Batista."
+    }
+  },
+  "MAT:5": {
+    "intro": "Aqui começa o Sermão do Monte. Jesus reúne uma multidão e descreve o tipo de vida que pertence ao Reino, começando pelas bem-aventuranças.",
+    "notes": [
+      {
+        "verse": 3,
+        "title": "Pobres de espírito",
+        "text": "A primeira bem-aventurança fala de quem reconhece a própria necessidade. Ela abre o sermão com humildade, não com força."
+      },
+      {
+        "verse": 14,
+        "title": "Vós sois a luz",
+        "text": "Jesus diz aos seus discípulos que são a luz do mundo. A identidade vem antes da missão: primeiro o que você é, depois o que você faz."
+      },
+      {
+        "verse": 16,
+        "title": "Que brilhe a vossa luz",
+        "text": "A luz deve aparecer nas boas obras, e não para chamar atenção para si. O alvo é que o Pai seja glorificado."
+      }
+    ],
+    "curiosity": {
+      "title": "Uma cidade no monte",
+      "text": "Jesus compara seus seguidores a uma cidade sobre um monte. Em Israel, uma cidade assim era visível de longe, e isso dava sentido à imagem."
+    }
+  },
+  "ROM:8": {
+    "intro": "Romanos 8 é um dos capítulos mais conhecidos sobre segurança em Deus. Paulo fala da vida no Espírito, da esperança da criação e do amor que nada consegue separar.",
+    "notes": [
+      {
+        "verse": 28,
+        "title": "Todas as coisas cooperam",
+        "text": "Paulo afirma que Deus age nas coisas para o bem de quem o ama. A promessa não diz que tudo é bom, mas que nada fica sem propósito."
+      },
+      {
+        "verse": 31,
+        "title": "Se Deus é por nós",
+        "text": "A pergunta é retórica: se Deus está do nosso lado, quem pode vencer? O texto transforma a dúvida em certeza."
+      },
+      {
+        "verse": 38,
+        "title": "Nada nos separará",
+        "text": "Paulo lista morte, vida, anjos, poderes e o presente e o futuro. Nenhuma dessas forças pode separar o crente do amor de Deus em Cristo."
+      }
+    ],
+    "curiosity": {
+      "title": "Gemidos da criação",
+      "text": "Paulo diz que a criação geme como em dores de parto. A imagem mostra que o sofrimento atual aponta para uma renovação que ainda vai acontecer."
+    }
+  },
+  "1CO:13": {
+    "intro": "O capítulo do amor vem no meio de uma carta sobre dons espirituais. Paulo mostra que o dom sem amor perde o valor.",
+    "notes": [
+      {
+        "verse": 4,
+        "title": "O amor é paciente",
+        "text": "Paulo descreve o amor por ações: paciência, bondade, humildade. A lista ajuda a reconhecer o amor no dia a dia, e não apenas nos sentimentos."
+      },
+      {
+        "verse": 7,
+        "title": "Tudo suporta",
+        "text": "O amor suporta, crê, espera e tolera. Essas palavras mostram um amor que não desiste das pessoas quando elas falham."
+      },
+      {
+        "verse": 13,
+        "title": "Permanecem fé, esperança e amor",
+        "text": "Paulo conclui que, entre as três, o amor é o maior. Ele é a única virtude que continua quando a fé vira visão e a esperança se cumpre."
+      }
+    ],
+    "curiosity": {
+      "title": "Espelho imperfeito",
+      "text": "Paulo diz que vemos num espelho, de forma imperfeita. Os espelhos da época eram de metal polido e davam imagens pouco nítidas."
+    }
+  },
+  "PHP:4": {
+    "intro": "Paulo escreve da prisão, mas o tom da carta é de alegria. O capítulo final reúne orientações práticas e uma das frases mais citadas sobre força e contentamento.",
+    "notes": [
+      {
+        "verse": 6,
+        "title": "Não andeis ansiosos",
+        "text": "Em vez de viver preocupado, Paulo ensina a levar cada pedido a Deus com oração e gratidão. A ansiedade perde espaço quando a oração ganha lugar."
+      },
+      {
+        "verse": 7,
+        "title": "Paz que excede",
+        "text": "A paz de Deus é descrita como algo que guarda o coração e a mente. Ela não depende de a situação mudar."
+      },
+      {
+        "verse": 13,
+        "title": "Tudo posso",
+        "text": "A frase não fala de ter tudo o que se quer, mas de suportar qualquer circunstância com a força de Cristo. Paulo fala de contentamento vindo de dentro."
+      }
+    ],
+    "curiosity": {
+      "title": "Contentamento aprendido",
+      "text": "Paulo diz que aprendeu a viver contente em toda situação. O verbo sugere aprendizado, como quem treina algo com o tempo."
+    }
   }
 }
