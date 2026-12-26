@@ -16,7 +16,7 @@ function getLocal(uid){try{return {...structuredClone(defaults),...JSON.parse(lo
 let state=getLocal(null);
 function saveLocal(){try{localStorage.setItem(localKey(activeUid),JSON.stringify(state))}catch{toast('O navegador não conseguiu salvar as alterações.')}}
 function persist(){saveLocal();cloud.queue(state)}
-const cloud=createCloud({defaults,getLocal,onAccount:async(u,s)=>{activeUid=u?.uid||null;state=s;await loadBooks();await go(nav==='settings'?'settings':u?'profile':'feed')},onState:async s=>{const changed=state.edition!==s.edition;state=s;saveLocal();if(changed){await loadBooks();await go(nav)}else if(sheet.hidden&&nav!=='search')renderPage(true)},onStatus:s=>{const el=document.querySelector('#sync-status');if(el)el.textContent=s}});
+const cloud=createCloud({defaults,getLocal,onAccount:async(u,s)=>{activeUid=u?.uid||null;state=s;await loadBooks();await go(nav==='settings'?'settings':'feed')},onState:async s=>{const changed=state.edition!==s.edition;state=s;saveLocal();if(changed){await loadBooks();await go(nav)}else if(sheet.hidden&&nav!=='search')renderPage(true)},onStatus:s=>{const el=document.querySelector('#sync-status');if(el)el.textContent=s}});
 let editions=[],books=[],nav='feed',previous='feed',book='GEN',chapter=1,focus=false,selected=[],feedRows=[],feedGroups=[],feedEdition='',cursor=0,more=true,loading=false,readerRows=[],searchRows=[],query='',searchTimer,savedTab='marks',apiMode='',renderEpoch=0,feedObserver;
 let currentEdition=()=>editions.find(t=>t.code===state.edition);
 let bookName=(code)=>books.find(b=>b.code===code)?.name||code;
