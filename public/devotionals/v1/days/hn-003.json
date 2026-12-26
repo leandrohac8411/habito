@@ -1,0 +1,95 @@
+{
+  "id": "hn-003",
+  "journeyId": "hn-365-v1",
+  "dayNumber": 3,
+  "title": "O amor que não precisamos conquistar",
+  "summary": "A entrega de Cristo demonstra o amor de Deus antes dos nossos méritos.",
+  "theme": "graca",
+  "tags": [
+    "amor",
+    "cruz",
+    "arrependimento"
+  ],
+  "image": "/assets/capitulos/08.jpg",
+  "mainPassage": [
+    {
+      "book": "ROM",
+      "chapter": 5,
+      "verseStart": 6,
+      "verseEnd": 8
+    }
+  ],
+  "context": [
+    "Na carta aos Romanos, Paulo desenvolve o anúncio do evangelho e trata da justificação pela fé. No início do capítulo 5, ele fala da paz com Deus por meio de Jesus Cristo, da esperança e do amor divino. Os versículos 6 a 8 apresentam a morte de Cristo como demonstração desse amor. Paulo contrapõe aquilo que uma pessoa talvez esteja disposta a fazer por alguém considerado bom à entrega de Cristo em favor daqueles que ainda eram pecadores.",
+    "A ordem do argumento é importante. O apóstolo não apresenta a morte de Jesus como recompensa por uma humanidade que conseguiu se tornar justa. Cristo morreu por nós quando ainda não tínhamos algo a oferecer como mérito. Nos versículos seguintes, Paulo continua seu raciocínio relacionando essa entrega à reconciliação com Deus. A graça, nessa passagem, não minimiza a realidade do pecado; revela a iniciativa divina para salvar e reconciliar."
+  ],
+  "understandText": [
+    {
+      "term": "Quando ainda éramos fracos",
+      "explanation": "Paulo descreve nossa condição antes de atribuir qualquer mérito à humanidade."
+    },
+    {
+      "term": "Cristo morreu pelos ímpios",
+      "explanation": "A entrega de Jesus alcança pessoas que necessitam de reconciliação, não apenas as consideradas justas."
+    },
+    {
+      "term": "Deus prova o seu amor",
+      "explanation": "O amor é demonstrado concretamente na morte de Cristo, e não apresentado apenas como sentimento."
+    }
+  ],
+  "reflection": [
+    "Muitos resultados na vida dependem do nosso desempenho. Uma boa avaliação exige estudo, e a confiança num relacionamento precisa ser cultivada. A dificuldade surge quando transportamos essa lógica para a relação com Deus, como se seu amor fosse uma recompensa por nosso comportamento.",
+    "É possível que alguém passe anos frequentando a igreja, lendo a Bíblia e servindo a outras pessoas e, ainda assim, imagine que Deus só o ama nos dias em que consegue cumprir todas as suas obrigações religiosas. Quando falha, sente que precisa acumular boas ações antes de voltar a orar. Sua vida espiritual passa a ser uma tentativa de provar que merece ser recebido.",
+    "Paulo oferece uma perspectiva que modifica essa maneira de pensar. O amor de Deus não começou depois que alcançamos o padrão que imaginávamos necessário. Foi demonstrado quando ainda éramos pecadores. A cruz de Cristo ocupa o centro dessa afirmação.",
+    "É importante perceber que graça não significa que o mal deixou de ser grave. Se fosse assim, a entrega de Jesus perderia o sentido apresentado no texto. Não precisamos escolher entre reconhecer nossa necessidade de perdão e confiar que Deus nos ama. O evangelho nos chama a reconhecer as duas realidades.",
+    "Essa diferença também aparece no modo como lidamos com nossos erros. Quando pensamos que precisamos preservar uma imagem de pessoa irrepreensível, temos dificuldade de admitir que ferimos alguém. Procuramos justificativas, comparamos nossas atitudes com as de outras pessoas ou tentamos compensar o que fizemos sem assumir responsabilidade.",
+    "Quando aprendemos a reconhecer a graça de Deus, podemos olhar para nossas falhas sem transformá-las na última palavra sobre nossa história. O arrependimento encontra espaço. Pedir perdão deixa de ser uma ameaça à imagem que precisamos defender. Também podemos buscar a reparação do dano que causamos, sabendo que reconhecer a verdade faz parte de uma vida transformada.",
+    "Não se trata de fazer menos pelo próximo. Trata-se de descobrir por que servimos. O cuidado com a família, o compromisso com a verdade e a dedicação à Palavra podem nascer da gratidão por aquilo que recebemos de Deus, em vez de funcionar como tentativas de comprar sua aprovação.",
+    "Talvez hoje você esteja com vergonha de algo que aconteceu recentemente. A passagem não convida a ignorar o erro. Convida a olhar primeiro para Cristo, a confessar o pecado com sinceridade e a buscar reconciliação e transformação. A cruz nos impede tanto de tratar nossas falhas com indiferença quanto de acreditar que precisamos alcançar perfeição para nos voltar a Deus.",
+    "A vida cristã começa com a entrega de Jesus, e nossa resposta a essa graça é uma caminhada de fé, gratidão e transformação."
+  ],
+  "application": [
+    "Pense em uma atitude religiosa que você realiza com frequência: orar, estudar a Bíblia, frequentar a igreja ou servir. Pergunte-se se tem feito isso para conquistar a aprovação de Deus ou como resposta ao amor demonstrado em Cristo.",
+    "Depois, escolha uma atitude prática de gratidão. Pode ser ajudar alguém sem buscar reconhecimento, assumir responsabilidade por uma falha ou dedicar um momento de oração à lembrança da cruz.",
+    "Se existe um erro que precisa ser reparado, não confunda graça com dispensa de responsabilidade. Dê um passo concreto e seguro em direção à verdade e à reconciliação."
+  ],
+  "questions": [
+    "Em quais momentos tenho tratado o amor de Deus como recompensa pelo meu desempenho?",
+    "O que a morte de Cristo revela sobre minha necessidade de graça?",
+    "Como a gratidão pela graça recebida pode mudar minha maneira de tratar as outras pessoas?"
+  ],
+  "prayer": [
+    "Pai, obrigado pelo amor que demonstraste por nós através da entrega de Jesus. Reconheço que não posso transformar minhas obras em motivo de orgulho diante de ti.",
+    "Ensina-me a confiar em tua graça sem tratar com indiferença aquilo que precisa mudar em minha vida. Dá-me sinceridade para reconhecer meus pecados, coragem para reparar meus erros e gratidão para servir sem procurar reconhecimento. Que eu não tente conquistar por merecimento aquilo que recebo por meio de Cristo. Que minha obediência seja uma resposta de amor, e minha vida reflita a misericórdia que recebi. Amém."
+  ],
+  "relatedPassages": [
+    {
+      "book": "EPH",
+      "chapter": 2,
+      "verseStart": 4,
+      "verseEnd": 10
+    },
+    {
+      "book": "1JN",
+      "chapter": 4,
+      "verseStart": 9,
+      "verseEnd": 11
+    },
+    {
+      "book": "ROM",
+      "chapter": 5,
+      "verseStart": 9,
+      "verseEnd": 11
+    }
+  ],
+  "journalPrompt": "Em que área preciso deixar de buscar merecimento e começar a responder à graça de Deus?",
+  "estimatedMinutes": 10,
+  "estimatedDurationRangeMinutes": [
+    8,
+    15
+  ],
+  "contentVersion": 1,
+  "language": "pt-BR",
+  "editorialStatus": "approved",
+  "publishedAt": null
+}

@@ -1,0 +1,112 @@
+{
+  "version": 1,
+  "preview": false,
+  "journeyLength": 365,
+  "devotionals": [
+    {
+      "id": "hn-001",
+      "dayNumber": 1,
+      "title": "Venha como você está",
+      "summary": "O convite de Jesus aos cansados é um chamado para descansar nele e aprender com seu caráter.",
+      "image": "/assets/capitulos/05.jpg",
+      "mainPassage": [
+        {
+          "book": "MAT",
+          "chapter": 11,
+          "verseStart": 28,
+          "verseEnd": 30
+        }
+      ],
+      "estimatedDurationRangeMinutes": [
+        8,
+        15
+      ],
+      "contentVersion": 1,
+      "editorialStatus": "approved"
+    },
+    {
+      "id": "hn-002",
+      "dayNumber": 2,
+      "title": "O Deus que conhece você",
+      "summary": "O Senhor conhece nossos caminhos e nos convida a viver com sinceridade diante dele.",
+      "image": "/assets/capitulos/07.jpg",
+      "mainPassage": [
+        {
+          "book": "PSA",
+          "chapter": 139,
+          "verseStart": 1,
+          "verseEnd": 12
+        }
+      ],
+      "estimatedDurationRangeMinutes": [
+        8,
+        15
+      ],
+      "contentVersion": 1,
+      "editorialStatus": "approved"
+    },
+    {
+      "id": "hn-003",
+      "dayNumber": 3,
+      "title": "O amor que não precisamos conquistar",
+      "summary": "A entrega de Cristo demonstra o amor de Deus antes dos nossos méritos.",
+      "image": "/assets/capitulos/08.jpg",
+      "mainPassage": [
+        {
+          "book": "ROM",
+          "chapter": 5,
+          "verseStart": 6,
+          "verseEnd": 8
+        }
+      ],
+      "estimatedDurationRangeMinutes": [
+        8,
+        15
+      ],
+      "contentVersion": 1,
+      "editorialStatus": "approved"
+    },
+    {
+      "id": "hn-004",
+      "dayNumber": 4,
+      "title": "Quando você não sabe o que fazer",
+      "summary": "Confiar no Senhor envolve sabedoria, humildade e responsabilidade nas escolhas.",
+      "image": "/assets/capitulos/09.jpg",
+      "mainPassage": [
+        {
+          "book": "PRO",
+          "chapter": 3,
+          "verseStart": 5,
+          "verseEnd": 8
+        }
+      ],
+      "estimatedDurationRangeMinutes": [
+        8,
+        15
+      ],
+      "contentVersion": 1,
+      "editorialStatus": "approved"
+    },
+    {
+      "id": "hn-005",
+      "dayNumber": 5,
+      "title": "Aprendendo a ouvir Jesus",
+      "summary": "Marta e Maria nos ajudam a refletir sobre escuta, serviço e atenção ao Mestre.",
+      "image": "/assets/capitulos/03.jpg",
+      "mainPassage": [
+        {
+          "book": "LUK",
+          "chapter": 10,
+          "verseStart": 38,
+          "verseEnd": 42
+        }
+      ],
+      "estimatedDurationRangeMinutes": [
+        8,
+        15
+      ],
+      "contentVersion": 1,
+      "editorialStatus": "approved"
+    }
+  ]
+}

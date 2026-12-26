@@ -1,0 +1,96 @@
+{
+  "id": "hn-002",
+  "journeyId": "hn-365-v1",
+  "dayNumber": 2,
+  "title": "O Deus que conhece você",
+  "summary": "O Senhor conhece nossos caminhos e nos convida a viver com sinceridade diante dele.",
+  "theme": "presenca-de-Deus",
+  "tags": [
+    "presenca",
+    "oracao",
+    "sinceridade"
+  ],
+  "image": "/assets/capitulos/07.jpg",
+  "mainPassage": [
+    {
+      "book": "PSA",
+      "chapter": 139,
+      "verseStart": 1,
+      "verseEnd": 12
+    }
+  ],
+  "context": [
+    "O Salmo 139 é apresentado como uma oração de Davi. Nos primeiros versículos, o salmista contempla o conhecimento de Deus: seus movimentos, pensamentos, caminhos e até palavras ainda não pronunciadas são conhecidos pelo Senhor. Em seguida, pergunta para onde poderia ir longe da presença divina. As imagens dos céus, das profundezas, da extremidade do mar e da escuridão ampliam o horizonte do poema. Não existe lugar que esteja fora do alcance de Deus.",
+    "O salmista não se limita a fazer uma afirmação sobre o poder divino. Ele fala diretamente com Deus, reconhecendo que é pessoalmente conhecido por aquele cuja presença não consegue compreender por completo. No final do salmo, Davi pede que Deus examine seu coração e o conduza pelo caminho eterno. O conhecimento divino, portanto, convida à confiança, mas também à honestidade. O Deus que conhece por inteiro é aquele diante de quem a oração pode ser verdadeira."
+  ],
+  "understandText": [
+    {
+      "term": "Tu me examinas e me conheces",
+      "explanation": "A abertura é pessoal: o salmista se dirige ao Senhor, que conhece seus caminhos."
+    },
+    {
+      "term": "Para onde fugiria de tua presença?",
+      "explanation": "A pergunta destaca que nenhuma distância encerra a presença divina."
+    },
+    {
+      "term": "Tua mão me guiará",
+      "explanation": "A imagem da mão de Deus apresenta direção e sustento, mesmo em lugares distantes."
+    }
+  ],
+  "reflection": [
+    "Nas relações humanas, ser conhecido é algo que costuma acontecer aos poucos. Revelamos alguns aspectos da nossa vida e guardamos outros. Com o tempo, esperamos que alguém perceba nossas alegrias, nossos limites e as dificuldades que talvez não consigamos explicar. Ainda assim, nenhuma pessoa nos conhece completamente.",
+    "O Salmo 139 apresenta uma realidade diferente: Deus não precisa descobrir quem somos à medida que nos aproximamos dele. Quando nos assentamos, quando nos levantamos e quando ainda estamos organizando nossos pensamentos, já somos conhecidos por ele.",
+    "Essa verdade pode trazer alívio. Podemos cumprir nossas tarefas e até sorrir enquanto enfrentamos preocupações que não conseguimos compartilhar. Nessas horas, a dificuldade de ser compreendido pelos outros não significa que nossa existência tenha passado despercebida diante de Deus.",
+    "Mas o conhecimento de Deus também nos confronta. Não somos conhecidos apenas nas situações em que somos vítimas de injustiça ou precisamos de consolo. Somos conhecidos quando escondemos nossas próprias intenções, evitamos reconhecer um erro ou construímos uma imagem de nós mesmos que não corresponde à realidade.",
+    "Talvez você tenha se acostumado a mostrar determinadas partes da sua vida na oração e a evitar outras. É mais fácil falar sobre a dificuldade financeira do que admitir uma atitude de orgulho. Pode ser mais fácil pedir que Deus mude alguém da família do que reconhecer nossa participação num conflito.",
+    "Diante do Senhor, porém, a oração não precisa ser uma apresentação cuidadosamente preparada. Podemos falar a verdade. Podemos admitir que sentimos medo, que estamos confusos ou que agimos de maneira errada. Essa sinceridade não muda o conhecimento que Deus já tem de nós; muda a maneira como nos colocamos diante dele.",
+    "Quando Davi contempla a possibilidade de chegar à extremidade do mar, ele não imagina um Deus limitado a determinado lugar. Mesmo ali, reconhece que sua mão o guiaria. A presença de Deus não depende de conseguirmos criar um ambiente perfeito, de estarmos em um templo ou de sentirmos uma emoção religiosa a cada oração.",
+    "Isso não torna desnecessário buscar a comunhão com outras pessoas ou pedir apoio quando enfrentamos dificuldades. Significa que, mesmo nos períodos em que a solidão ou a distância parecem dominar nossa experiência, o salmo nos convida a lembrar de quem Deus é.",
+    "Há uma liberdade especial em reconhecer que podemos nos apresentar diante dele sem esconder nossa realidade. O Senhor que conhece nossos caminhos também pode nos conduzir naquilo que precisa ser transformado.",
+    "É assim que a leitura do salmo se torna uma oração para os nossos dias: não apenas pedir que Deus compreenda nossa situação, mas permitir que sua Palavra revele o que ainda não temos coragem de reconhecer sobre nós mesmos."
+  ],
+  "application": [
+    "Reserve alguns minutos para apresentar a Deus uma situação sobre a qual você tem dificuldade de falar com sinceridade. Pode ser algo que o entristece ou uma atitude sua que precisa ser corrigida.",
+    "Escreva, em seu diário, uma única frase que descreva a situação como ela realmente é, sem justificar nem exagerar. Em seguida, ore pedindo sabedoria para dar uma resposta coerente com aquilo que Deus ensina.",
+    "Se a situação envolver outra pessoa e for seguro fazê-lo, considere buscar uma conversa honesta ou pedir ajuda a alguém de confiança."
+  ],
+  "questions": [
+    "Existe alguma parte da minha vida que tenho evitado apresentar a Deus em oração?",
+    "O conhecimento de Deus me traz apenas conforto ou também me convida à sinceridade?",
+    "Em qual circunstância preciso recordar que não estou fora do alcance da presença divina?"
+  ],
+  "prayer": [
+    "Senhor, tu conheces meus caminhos e compreendes aquilo que ainda não consigo expressar. Não preciso construir uma imagem de mim mesmo para me apresentar diante de ti.",
+    "Ajuda-me a ser honesto em minhas orações, a reconhecer os erros que tento esconder e a confiar em tua presença quando me sinto incompreendido. Examina meu coração e dá-me disposição para ouvir tua Palavra. Que eu procure o caminho da verdade e encontre coragem para buscar apoio quando precisar. Guia-me com tua sabedoria e ensina-me a caminhar contigo. Amém."
+  ],
+  "relatedPassages": [
+    {
+      "book": "PSA",
+      "chapter": 139,
+      "verseStart": 23,
+      "verseEnd": 24
+    },
+    {
+      "book": "JER",
+      "chapter": 23,
+      "verseStart": 23,
+      "verseEnd": 24
+    },
+    {
+      "book": "HEB",
+      "chapter": 4,
+      "verseStart": 12,
+      "verseEnd": 13
+    }
+  ],
+  "journalPrompt": "O que significa, para mim, saber que Deus já me conhece por inteiro?",
+  "estimatedMinutes": 10,
+  "estimatedDurationRangeMinutes": [
+    8,
+    15
+  ],
+  "contentVersion": 1,
+  "language": "pt-BR",
+  "editorialStatus": "approved",
+  "publishedAt": null
+}
