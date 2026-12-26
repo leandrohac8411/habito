@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hábito Novo — Devocional (mockup)</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 40px 16px 56px; background: #ebeae6; font: 15px/1.5 -apple-system, "Segoe UI", Arial, sans-serif; color: #1d232a; }
+  .screens { display: flex; gap: 40px; justify-content: center; align-items: flex-start; flex-wrap: wrap; }
+  .screens > div { width: 390px; max-width: 100%; }
+  .caption { font-size: 13px; color: #6b6f75; margin: 0 0 12px 2px; }
+
+  .phone { --bg:#fff; --fg:#1d232a; --soft:#6b6f75; --line:#e3e2de; --accent:#22415c;
+    width: 100%; height: 770px; background: var(--bg); color: var(--fg); border: 1px solid #c9c8c3; border-radius: 30px; position: relative; overflow: hidden; display: flex; flex-direction: column; }
+  .top { flex: none; display: flex; align-items: center; justify-content: space-between; padding: 54px 22px 10px; }
+  .top .title-s { font: 400 22px Georgia, serif; color: var(--accent); }
+  .top .link { font-size: 14px; color: var(--accent); }
+  .scroll { flex: 1; overflow-y: auto; scrollbar-width: none; padding: 4px 22px 120px; }
+  .scroll::-webkit-scrollbar { display: none; }
+
+  /* Explorar */
+  .cover { height: 150px; border-radius: 10px; background: url('/assets/wheat.jpg') center/cover; }
+  .feat h3 { margin: 16px 0 4px; font: 400 25px/1.15 Georgia, serif; color: var(--accent); }
+  .feat .ref { color: var(--soft); font-size: 14px; }
+  .feat .done-note { color: var(--soft); font-size: 13px; margin-top: 8px; }
+  .btn { display: block; width: 100%; height: 48px; line-height: 48px; text-align: center; border-radius: 10px; background: var(--accent); color: #fff; font-weight: 600; border: 0; font-size: 15px; margin-top: 14px; }
+  .btn.outline { background: transparent; color: var(--accent); border: 1px solid #c9d3dc; }
+
+  .block { margin-top: 26px; }
+  .block h4 { margin: 0 0 8px; font-size: 14px; font-weight: 600; color: var(--fg); display: flex; justify-content: space-between; }
+  .block h4 span { font-weight: 400; color: var(--soft); }
+  .track { height: 4px; background: var(--line); border-radius: 4px; overflow: hidden; margin: 8px 0 6px; }
+  .track i { display: block; height: 100%; width: 0; background: var(--accent); }
+  .row { display: flex; gap: 12px; align-items: center; padding: 11px 0; border-bottom: 1px solid var(--line); }
+  .row:last-child { border-bottom: 0; }
+  .row .thumb { width: 48px; height: 48px; border-radius: 8px; flex: none; background: center/cover; }
+  .row .t { font-weight: 600; font-size: 15px; }
+  .row .s { font-size: 13px; color: var(--soft); }
+  .themes { font-size: 15px; color: var(--accent); line-height: 2; }
+  .themes span { margin-right: 14px; }
+
+  /* Dock glass */
+  .dock { position: absolute; left: 14px; right: 14px; bottom: 14px; height: 62px; border-radius: 22px; display: flex; justify-content: space-around; align-items: center; padding: 6px; background: linear-gradient(165deg,rgba(255,255,255,.34) 0%,rgba(255,255,255,.06) 48%,rgba(255,255,255,.2) 100%), rgba(255,255,255,.55); backdrop-filter: blur(20px) saturate(170%); -webkit-backdrop-filter: blur(20px) saturate(170%); border: 1px solid rgba(255,255,255,.9); box-shadow: 0 8px 24px #1d232a1f; }
+  .dock span { font-size: 12px; color: #3e4650; padding: 8px 6px; border-radius: 14px; }
+  .dock span.on { background: rgba(255,255,255,.75); color: var(--accent); font-weight: 700; }
+
+  /* Leitor */
+  .reader { background: #fcfaf5; --bg:#fcfaf5; --fg:#2b2823; --soft:#7a7266; --line:#e5dfd3; --accent:#7d5e36; }
+  .reader .top { padding-top: 54px; }
+  .reader .back { font-size: 22px; color: var(--accent); line-height: 1; }
+  .reader .date { font-size: 13px; color: var(--soft); }
+  .reader h1 { margin: 6px 0 4px; font: 400 30px/1.15 Georgia, serif; color: var(--fg); }
+  .reader .ref { font-size: 14px; color: var(--soft); }
+  .quote { margin: 18px 0 20px; padding: 2px 0 2px 16px; border-left: 2px solid var(--accent); font: italic 400 18px/1.55 Georgia, serif; color: var(--fg); }
+  .quote small { display: block; margin-top: 6px; font: 400 13px -apple-system, Arial, sans-serif; font-style: normal; color: var(--soft); }
+  .sec { margin-bottom: 18px; }
+  .sec .k { display: flex; justify-content: space-between; font-size: 13px; color: var(--soft); margin-bottom: 2px; }
+  .sec p { margin: 0 0 12px; font: 400 16px/1.7 Georgia, serif; color: var(--fg); }
+  .sec p:last-child { margin-bottom: 0; }
+  .words { margin: 0 0 12px; padding-left: 18px; font: 400 15px/1.6 Georgia, serif; color: var(--fg); }
+  .words li { margin-bottom: 8px; }
+  .series-dots { display: flex; gap: 6px; margin: 14px 0 4px; }
+  .series-dots i { flex: 1; height: 4px; border-radius: 4px; background: var(--line); }
+  .series-dots i.done { background: var(--accent); }
+  .daymsg { font: 400 17px/1.6 Georgia, serif; color: var(--fg); }
+  .daymsg p { margin: 0 0 14px; }
+  .daymsg .vers { font: italic 400 17px/1.5 Georgia, serif; color: var(--accent); border-left: 2px solid var(--accent); padding-left: 12px; margin: 16px 0 18px; }
+  .steps { display: flex; gap: 6px; margin: 4px 0 6px; }
+  .steps i { flex: 1; height: 4px; border-radius: 4px; background: var(--line); }
+  .steps i.on { background: var(--accent); }
+  .stepbar { display: flex; justify-content: space-between; align-items: center; padding: 50px 20px 8px; font-size: 14px; color: var(--soft); }
+  .stepbar b { font-weight: 600; color: var(--fg); }
+  .ghostcopy { font-size: 13px; color: var(--soft); margin-top: 10px; }
+  .choice { margin-top: 18px; }
+  .choice .btn { margin-top: 10px; }
+  .btn.line { background: transparent; color: var(--accent); border: 1px solid #c9d3dc; }
+  .lead { font: 400 16px/1.6 -apple-system, "Segoe UI", Arial, sans-serif; color: var(--fg); margin: 10px 0 0; }
+  .lead + .lead { margin-top: 10px; }
+  .ico-list div { display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .ico-list div:last-child { border-bottom: 0; }
+  .ico-list i { width: 18px; color: var(--accent); flex: none; font-style: normal; }
+  .ico-list b { display: block; font-size: 15px; }
+  .ico-list span { font-size: 13px; color: var(--soft); }
+  .next { margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 14px; color: var(--soft); }
+  .mine { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--line); }
+  .mine h4 { margin: 0 0 8px; font-size: 15px; font-weight: 600; color: var(--fg); }
+  .mine .area { min-height: 84px; border-bottom: 1px solid #cfc7b8; padding: 6px 0; color: #a39c90; font-size: 15px; }
+  .reader .btn { background: var(--accent); }
+  .foot { position: absolute; left: 22px; right: 22px; bottom: 26px; }
+  .note-src { font-size: 12px; color: var(--soft); margin-top: 22px; }
+
+  /* Diário */
+  .diary-title { font: 400 26px Georgia, serif; color: var(--accent); margin: 4px 0 2px; }
+  .diary-sub { font-size: 13px; color: var(--soft); }
+  .prompt { margin: 22px 0 8px; font-size: 15px; font-weight: 600; }
+  .page { min-height: 150px; border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; font: 400 16px/1.6 Georgia, serif; color: var(--fg); }
+  .page .caret { display: inline-block; width: 1px; height: 17px; background: var(--accent); vertical-align: -3px; }
+  .state { font-size: 13px; color: var(--soft); margin-top: 8px; }
+  .actions { display: flex; gap: 10px; margin-top: 14px; }
+  .actions span { flex: 1; text-align: center; height: 40px; line-height: 40px; border-radius: 10px; border: 1px solid var(--line); font-size: 14px; color: var(--fg); }
+  .past { margin-top: 26px; }
+  .past .it { padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .past .it .d { font-size: 13px; color: var(--soft); }
+  .past .it .tx { font: 400 15px/1.5 Georgia, serif; margin-top: 2px; }
+</style>
+</head>
+<body>
+
+<div class="screens">
+
+  <!-- 1 · EXPLORAR -->
+  <div>
+    <p class="caption">Explorar</p>
+    <section class="phone">
+      <div class="top"><span class="title-s">Devocionais</span><span class="link">Buscar</span></div>
+      <div class="scroll">
+        <div class="feat">
+          <div class="cover"></div>
+          <h3>Um começo com Deus</h3>
+          <div class="ref">Gênesis 1:1–5 · 8 a 15 min</div>
+          <button class="btn">Começar</button>
+          <div class="done-note">Próximo devocional libera quando você concluir este.</div>
+        </div>
+
+        <div class="block">
+          <h4>Minha jornada <span>0 de 365</span></h4>
+          <div class="track"><i></i></div>
+          <div class="done-note" style="margin-top:0">30 publicados até agora. Começa em qualquer dia do ano.</div>
+        </div>
+
+        <div class="block">
+          <h4>Séries</h4>
+          <div class="row"><div class="thumb" style="background-image:url('/assets/capitulos/01.jpg')"></div><div><div class="t">Encontrando a paz</div><div class="s">7 dias</div></div></div>
+          <div class="row"><div class="thumb" style="background-image:url('/assets/capitulos/05.jpg')"></div><div><div class="t">Fortalecendo a fé</div><div class="s">14 dias</div></div></div>
+        </div>
+
+        <div class="block">
+          <h4>Temas</h4>
+          <div class="themes"><span>Fé</span><span>Perdão</span><span>Ansiedade</span><span>Família</span><span>Oração</span></div>
+        </div>
+      </div>
+      <nav class="dock" aria-label="Menu principal">
+        <span>Feed</span><span class="on">Explorar</span><span>Bíblia</span><span>Salvos</span><span>Perfil</span>
+      </nav>
+    </section>
+  </div>
+
+  <!-- 2 · LEITOR -->
+  <div>
+    <p class="caption">Leitor do devocional</p>
+    <section class="phone reader">
+      <div class="top"><span class="back">←</span><span class="date">26/12</span><span class="link" style="color:var(--accent)">Salvar</span></div>
+      <div class="scroll">
+        <h1>Um começo com Deus</h1>
+        <div class="ref">Gênesis 1:1–5 · Bíblia Livre · 8 a 15 min</div>
+
+        <div class="quote">“No princípio Deus criou os céus e a terra.”
+          <small>Gênesis 1:1–5 · ver o capítulo completo</small>
+        </div>
+
+        <div class="sec"><div class="k"><span>Contexto</span><span>1–2 min</span></div>
+          <p>Gênesis é o primeiro livro da Bíblia e abre a narrativa com um relato que começa com Deus, e não com o ser humano. Tradicionalmente atribuído a Moisés, o livro foi escrito para um povo que havia saído da escravidão no Egito e precisava entender quem era, de onde vinha e a quem pertencia. Os versículos 1 a 5 fazem parte do relato da criação. Nesse contexto, a afirmação de que Deus criou tudo não é uma aula de ciência. É uma declaração sobre quem governa o mundo, num tempo em que povos vizinhos contavam a origem das coisas por meio de disputas entre deuses.</p>
+          <p>Palavra por palavra:</p>
+          <ul class="words">
+            <li><b>No princípio</b> (hebraico <i>bereshit</i>): marca o começo do tempo como algo que Deus inaugura. Nada aparece antes dele.</li>
+            <li><b>Criou</b> (hebraico <i>bara</i>): o verbo aparece no relato com Deus como sujeito. A ênfase está em quem age, não em um material anterior.</li>
+            <li><b>Terra sem forma e vazia</b> (hebraico <i>tohu wabohu</i>): um cenário sem ordem nem vida. A palavra de Deus é o que traz luz e separa dia e noite.</li>
+          </ul>
+          <p>Há diferentes leituras cristãs sobre os detalhes da criação, e este devocional não pretende resolvê-las. Seu foco é o que o texto afirma com clareza: o começo pertence a Deus.</p></div>
+
+        <div class="sec"><div class="k"><span>Reflexão</span><span>3–5 min</span></div>
+          <p>Imagine uma manhã comum. O despertador toca, você pega o celular, responde mensagens e, quando percebe, já está preocupado com algo que ainda nem aconteceu. Muitas vezes não falta tempo. Falta um momento de atenção antes de tudo começar.</p>
+          <p>Gênesis não é um manual de produtividade, e este texto não promete que organizar a agenda vai resolver as dificuldades. O que ele oferece é uma mudança de perspectiva: antes de tudo o que fazemos, existe Deus. Antes dos nossos planos, da necessidade de controle e da ansiedade com o futuro, a Bíblia nos convida a reconhecer quem é o centro da história.</p>
+          <p>Pode parecer uma ideia simples. Na prática, porém, nossos hábitos mostram o que colocamos em primeiro lugar. Há dias em que lembramos de Deus só depois de esgotar as alternativas: quando a decisão se torna urgente, quando a relação em casa vai mal ou quando algo foge do nosso controle. A oração não precisa ficar restrita a esses momentos. Ela também cabe nas tarefas pequenas, na gratidão por um dia comum e na honestidade de dizer que não sabemos o que fazer.</p>
+          <p>Um novo hábito não começa com uma grande transformação. Se você quer conhecer a Bíblia, não precisa provar nada lendo muitos capítulos hoje. Pode começar com uma passagem, prestar atenção ao que está escrito e voltar amanhã. Se precisar parar, retome quando puder. O valor da jornada não está em manter uma sequência perfeita, mas em criar um espaço real para ouvir.</p>
+          <p>Talvez exista uma área da sua vida que pareça desorganizada: as contas, as responsabilidades em casa, o cuidado com quem você ama ou uma decisão profissional. Não é preciso fingir que está tudo bem para se aproximar de Deus. Você pode apresentar o que está vivendo com sinceridade, pedir sabedoria e dar o próximo passo com responsabilidade.</p>
+          <p>Hoje, ao abrir a Bíblia, tente deixar de lado por alguns minutos a urgência de encontrar uma frase que confirme o que você já pensa. Leia com atenção e repare no que o texto diz antes de perguntar o que ele diz sobre você.</p></div>
+
+        <div class="sec"><div class="k"><span>Aplicação</span><span>1–2 min</span></div>
+          <p>Escolha um momento possível da sua rotina para ler esta passagem, sem uma meta exagerada. Pode ser antes de abrir as redes sociais, no almoço ou depois de colocar as crianças para dormir. Leia os cinco versículos devagar e anote uma observação do próprio texto, não só uma impressão. Por exemplo: quem está agindo nessa história? Depois, faça uma oração curta sobre algo concreto que você está vivendo.</p>
+          <p>Se amanhã não conseguir repetir o horário, não transforme isso em culpa. Procure outro momento e continue.</p></div>
+
+        <div class="sec"><div class="k"><span>Oração</span><span>1 min</span></div>
+          <p>Senhor, obrigado por começar tudo com a tua palavra. Reconheço que minha atenção se dispersa e que, muitas vezes, tento resolver tudo sozinho. Ajuda-me a ler a tua Palavra com humildade, sem pressa e com disposição para aprender. Dá-me sabedoria para as minhas responsabilidades e coragem para pedir ajuda quando precisar. Conduze meus passos neste novo começo. Amém.</p></div>
+
+        <div class="mine">
+          <h4>Minha reflexão</h4>
+          <div class="area">O que ficou com você?</div>
+        </div>
+        <div class="note-src">Texto bíblico: Bíblia Livre (BL). Rascunho de exemplo, sem revisão.</div>
+      </div>
+      <div class="foot"><button class="btn">Concluir</button></div>
+    </section>
+  </div>
+
+  <!-- 3 · DIÁRIO -->
+  <div>
+    <p class="caption">Minha reflexão (diário)</p>
+    <section class="phone">
+      <div class="top"><span class="link" style="color:var(--accent)">‹ Voltar</span><span class="link">Salvar</span></div>
+      <div class="scroll">
+        <div class="diary-title">Minha reflexão</div>
+        <div class="diary-sub">Um começo com Deus · 26/12</div>
+
+        <div class="prompt">Qual espaço quero abrir na rotina para conhecer a Palavra?</div>
+        <div class="page">Quero começar pela manhã, antes do celular.<span class="caret"></span></div>
+        <div class="state">Salvo neste aparelho. Sincronização pendente.</div>
+
+        <div class="actions"><span>Excluir</span><span>Exportar</span></div>
+
+        <div class="past">
+          <div class="diary-sub">Anteriores</div>
+          <div class="it"><div class="d">24/12 · Oração</div><div class="tx">Obrigado pelo recomeço, mesmo com a agenda cheia.</div></div>
+          <div class="it"><div class="d">20/12 · Reflexão</div><div class="tx">Ler sem pressa tem sido mais difícil do que parece.</div></div>
+        </div>
+      </div>
+      <nav class="dock" aria-label="Menu principal">
+        <span>Feed</span><span class="on">Explorar</span><span>Bíblia</span><span>Salvos</span><span>Perfil</span>
+      </nav>
+    </section>
+  </div>
+
+  <!-- 4 · SÉRIE EM DIAS -->
+  <div>
+    <p class="caption">Série · Encontrando a paz</p>
+    <section class="phone reader">
+      <div class="top"><span class="back">←</span><span class="date">Dia 3 de 7</span><span class="link" style="color:var(--accent)">Salvar</span></div>
+      <div class="scroll">
+        <h1>Um dia de cada vez</h1>
+        <div class="ref">Mateus 6:34 · cerca de 2 min</div>
+        <div class="series-dots"><i class="done"></i><i class="done"></i><i class="done"></i><i></i><i></i><i></i><i></i></div>
+
+        <div class="daymsg" style="margin-top:20px">
+          <p>Quase todo mundo conhece a sensação de estar cansado antes de o dia começar. A cabeça corre para a conta que vence semana que vem, para a conversa difícil, para tudo o que pode dar errado.</p>
+          <p class="vers">“Portanto, não vos inquieteis com o dia de amanhã, pois o amanhã trará as suas próprias inquietações. Basta a cada dia o seu mal.”</p>
+          <p>Jesus não diz que os problemas deixam de existir. Ele diz que cada dia traz as preocupações que são dele, e que a nossa tarefa, naquele dia, é menor do que imaginamos. Fazer o que cabe hoje já é fidelidade.</p>
+          <p>Hoje, escolha uma coisa que está ao seu alcance e faça. Deixe o restante para o momento em que ele chegar.</p>
+        </div>
+
+        <div class="next">Dia 4 libera amanhã. Você também pode reler os dias anteriores.</div>
+      </div>
+      <div class="foot"><button class="btn">Concluir o dia</button></div>
+    </section>
+  </div>
+
+  <!-- 5 · PRIMEIRO ACESSO -->
+  <div>
+    <p class="caption">Primeiro acesso · escolha</p>
+    <section class="phone">
+      <div class="top"><span class="link">Agora não</span></div>
+      <div class="scroll">
+        <div class="cover" style="height:200px"></div>
+        <h1 style="margin-top:20px">Seu primeiro momento com Deus.</h1>
+        <p class="lead">Você não precisa conhecer toda a Bíblia, saber fazer uma oração ou ter uma rotina espiritual perfeita.</p>
+        <p class="lead">Vamos caminhar juntos, um dia de cada vez.</p>
+
+        <div class="choice">
+          <button class="btn">Nunca fiz um devocional</button>
+          <button class="btn line">Já tenho esse hábito</button>
+        </div>
+        <p class="ghostcopy">Quem já tem esse hábito vai direto ao devocional. Quem nunca fez recebe uma orientação breve, sem curso antes de começar.</p>
+      </div>
+    </section>
+  </div>
+
+  <!-- 6 · MODO GUIADO · ETAPA 3 -->
+  <div>
+    <p class="caption">Modo guiado · etapa 3 de 5</p>
+    <section class="phone reader">
+      <div class="stepbar"><span class="back" style="font-size:22px;color:var(--accent)">‹</span><span>Seu devocional</span><span style="font-size:20px;color:var(--fg)">×</span></div>
+      <div class="scroll">
+        <div class="steps"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div>
+        <div class="ghostcopy" style="margin-top:12px">Momento de reflexão</div>
+        <h1 style="font-size:28px;margin-top:6px">Pare por um instante.</h1>
+        <p class="lead">Você acabou de ler sobre o convite de Jesus aos cansados.</p>
+        <p class="lead"><b>O que você tem tentado carregar sozinho?</b></p>
+        <p class="ghostcopy" style="margin-top:6px">Não precisa responder imediatamente. Pense na sua vida, nas suas preocupações e naquilo que gostaria de conversar com Deus.</p>
+        <div class="mine-box" style="margin-top:14px">Se desejar, escreva sua reflexão aqui…</div>
+      </div>
+      <div class="foot"><button class="btn navy">Continuar para oração</button></div>
+    </section>
+  </div>
+
+  <!-- 7 · O QUE É UM DEVOCIONAL -->
+  <div>
+    <p class="caption">Primeiro acesso · o que é um devocional</p>
+    <section class="phone">
+      <div class="top"><span class="link">‹ Voltar</span></div>
+      <div class="scroll">
+        <h1>O que é um devocional?</h1>
+        <p class="lead">Um devocional é um momento que você separa para conhecer melhor a Deus através da leitura da Bíblia, da reflexão e da oração.</p>
+        <p class="lead">Não existe uma quantidade obrigatória de minutos, nem você precisa encontrar as palavras perfeitas.</p>
+
+        <div class="ico-list" style="margin-top:20px">
+          <div><i>—</i><div><b>Leia</b><span>Conheça a passagem bíblica e procure entender o que ela diz.</span></div></div>
+          <div><i>—</i><div><b>Reflita</b><span>Pense no que aprendeu sobre Deus e em como isso se relaciona com sua vida.</span></div></div>
+          <div><i>—</i><div><b>Ore</b><span>Converse sinceramente com Deus, usando suas próprias palavras.</span></div></div>
+          <div><i>—</i><div><b>Anote, se desejar</b><span>Registre o que aprendeu ou aquilo que gostaria de lembrar.</span></div></div>
+        </div>
+      </div>
+      <div class="foot">
+        <button class="btn">Começar meu primeiro devocional</button>
+        <p class="ghostcopy" style="text-align:center;margin:10px 0 0">Ir para leitura livre</p>
+      </div>
+    </section>
+  </div>
+
+  <!-- 8 · MODO GUIADO · ETAPA 4 · ORAÇÃO -->
+  <div>
+    <p class="caption">Modo guiado · etapa 4 de 5 · oração</p>
+    <section class="phone reader">
+      <div class="stepbar"><span class="back" style="font-size:22px;color:var(--accent)">‹</span><span>Seu devocional</span><span style="font-size:20px;color:var(--fg)">×</span></div>
+      <div class="scroll">
+        <div class="steps"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>
+        <div class="ghostcopy" style="margin-top:12px">Oração</div>
+        <h1 style="font-size:28px;margin-top:6px">Converse com Deus.</h1>
+        <p class="ghostcopy" style="margin-top:8px">Não sabe como começar? Fale com Deus sobre aquilo que acabou de ler. Você pode agradecer, apresentar suas preocupações, pedir perdão ou simplesmente conversar com ele com sinceridade.</p>
+
+        <div class="section-h" style="margin-top:20px">Oração sugerida</div>
+        <p class="lead" style="font-size:15px">Senhor Jesus, muitas vezes tento carregar responsabilidades, esconder minhas fraquezas e resolver tudo com minhas próprias forças. Obrigado porque teu convite alcança também aqueles que estão cansados.</p>
+        <p class="ghostcopy">Você pode ler, usar como inspiração ou orar com as suas palavras.</p>
+
+        <div class="choice" style="margin-top:14px">
+          <button class="btn line" style="margin-top:0">Prefiro orar com minhas próprias palavras</button>
+        </div>
+      </div>
+      <div class="foot"><button class="btn navy">Continuar para meu momento</button></div>
+    </section>
+  </div>
+
+  <!-- 9 · MODO GUIADO · ETAPA 5 · DIÁRIO E CONCLUSÃO -->
+  <div>
+    <p class="caption">Modo guiado · etapa 5 de 5 · diário e conclusão</p>
+    <section class="phone reader">
+      <div class="stepbar"><span class="back" style="font-size:22px;color:var(--accent)">‹</span><span>Seu devocional</span><span style="font-size:20px;color:var(--fg)">×</span></div>
+      <div class="scroll">
+        <div class="steps"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
+        <div class="ghostcopy" style="margin-top:12px">Meu momento</div>
+        <h1 style="font-size:28px;margin-top:6px">O que você leva deste momento?</h1>
+        <p class="ghostcopy" style="margin-top:8px">Se quiser, registre aquilo que aprendeu, uma oração, uma decisão ou uma pergunta que gostaria de lembrar. Você também pode concluir sem escrever.</p>
+
+        <p class="lead" style="margin-top:18px;font-size:15px"><b>O que quero entregar a Jesus ao começar esta jornada?</b></p>
+        <div class="mine-box" style="margin-top:8px">Escreva aqui, se quiser…</div>
+        <p class="ghostcopy" style="margin-top:6px">Sua anotação é privada e opcional. Salvo neste aparelho.</p>
+
+        <div class="section-h" style="margin-top:20px">Continue estudando</div>
+        <div class="refs" style="font-size:15px">
+          <div class="row" style="padding:10px 0"><div>Salmos 62:5–8</div></div>
+          <div class="row" style="padding:10px 0"><div>João 6:35–40</div></div>
+          <div class="row" style="padding:10px 0"><div>Hebreus 4:14–16</div></div>
+        </div>
+      </div>
+      <div class="foot"><button class="btn navy">Concluir devocional</button></div>
+    </section>
+  </div>
+
+</div>
+
+</body>
+</html>

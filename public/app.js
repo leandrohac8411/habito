@@ -3,6 +3,7 @@ import {createCloud,configured,enableApple} from './cloud-sync.js';
 import {importGuest} from './sync-model.js';
 import {renderShareCard,toBlob} from './share-card.js';
 import {icons} from './icons.js';
+import * as devo from './devotional.js';
 const root=document.querySelector('#app'),phone=root.querySelector('.phone'),main=root.querySelector('main'),dock=root.querySelector('.dock'),sheet=root.querySelector('.sheet'),selection=root.querySelector('.selection'),header=root.querySelector('header');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function ico(name){return '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+(icons[name]||[]).map(([tag,attrs])=>'<'+tag+' '+Object.entries(attrs).map(([k,v])=>k+'="'+esc(v)+'"').join(' ')+'/>').join('')+'</svg>'}
@@ -30,23 +31,24 @@ function toast(text){let el=document.createElement('div');el.textContent=text;el
 const api=bibleApi;
 async function init(){try{const r=await api('translations');editions=r.translations;apiMode=r.storage;if(!editions.some(e=>e.code===state.edition))state.edition='BL';await loadBooks();await go('feed');cloud.start()}catch(e){header.innerHTML='<div class="header-title">Hábito Novo</div>';main.innerHTML='<div class="error-box">'+esc(e.message)+'<br>Conecte-se à internet e recarregue a página.</div>'}}
 async function loadBooks(){books=(await api('books',{edition:state.edition})).books;const r=state.reader[state.edition];book=books.some(b=>b.code===r?.book)?r.book:books[0].code;chapter=r?.chapter||1}
-function renderChrome(){phone.className='phone '+(nav==='bible'?state.readerTheme+' reader-mode'+(focus?' focus-mode':''):state.theme);
- const names={feed:'hábito novo',explore:'Explorar',search:'Pesquisar',bible:'Bíblia',saved:'Salvos',profile:'Perfil',settings:'Ajustes'};
+function renderChrome(){phone.className='phone '+(nav==='bible'?state.readerTheme+' reader-mode'+(focus?' focus-mode':''):state.theme);main.classList.toggle('devo-screen',nav==='devocional');
+ const names={feed:'hábito novo',explore:'Explorar',search:'Pesquisar',bible:'Bíblia',saved:'Salvos',profile:'Perfil',settings:'Ajustes',devocional:'Devocional'};
  if(nav==='bible'){header.innerHTML='<button class="reader-top-name" data-act="pick">'+esc(bookName(book)+' '+chapter)+ico('chevron-down')+'</button><button class="translation-pill" data-act="translations" aria-label="Escolher tradução">'+esc(state.edition)+'</button><button class="header-icon" data-act="readerprefs" aria-label="Ajustes de leitura">Aa</button><button class="header-icon" data-act="focus" aria-label="Modo imersivo">'+ico('maximize-2')+'</button>'}
- else header.innerHTML=(['search','settings'].includes(nav)?'<button class="header-icon" data-act="back" aria-label="Voltar">'+ico('chevron-left')+'</button>':'')+'<div class="header-title '+(nav==='feed'?'brand':'')+'">'+(nav==='feed'?'<img class="brand-logo" src="/assets/logo.png" alt="hábito novo" width="936" height="316"><span class="brand-text">hábito<span> novo.</span></span>':names[nav])+'</div>'+(nav!=='search'?'<button class="header-icon" data-nav="search" aria-label="Pesquisar">'+ico('search')+'</button>':'')+(nav!=='settings'?'<button class="header-icon" data-nav="settings" aria-label="Ajustes">'+ico('settings-2')+'</button>':'');
- dock.innerHTML=[['feed','house','Feed'],['explore','compass','Explorar'],['bible','book-open','Bíblia'],['saved','bookmark','Salvos'],['profile','user-round','Perfil']].map(([n,i,t])=>'<button data-nav="'+n+'" class="'+(n===(nav==='search'?'explore':nav==='settings'?'profile':nav)?'active':'')+'">'+ico(i)+t+'</button>').join('');
+ else header.innerHTML=(['search','settings','devocional'].includes(nav)?'<button class="header-icon" data-act="back" aria-label="Voltar">'+ico('chevron-left')+'</button>':'')+'<div class="header-title '+(nav==='feed'?'brand':'')+'">'+(nav==='feed'?'<img class="brand-logo" src="/assets/logo.png" alt="hábito novo" width="936" height="316"><span class="brand-text">hábito<span> novo.</span></span>':names[nav])+'</div>'+(nav!=='search'?'<button class="header-icon" data-nav="search" aria-label="Pesquisar">'+ico('search')+'</button>':'')+(nav!=='settings'?'<button class="header-icon" data-nav="settings" aria-label="Ajustes">'+ico('settings-2')+'</button>':'');
+ dock.innerHTML=[['feed','house','Feed'],['explore','compass','Explorar'],['bible','book-open','Bíblia'],['saved','bookmark','Salvos'],['profile','user-round','Perfil']].map(([n,i,t])=>'<button data-nav="'+n+'" class="'+(n===(nav==='search'||nav==='devocional'?'explore':nav==='settings'?'profile':nav)?'active':'')+'">'+ico(i)+t+'</button>').join('');
  root.querySelector('.focus-toggle').innerHTML=ico('minimize-2');sheet.querySelector('[data-act=close]').innerHTML=ico('x');renderSelection();
 }
 function closeSheet(){sheet.hidden=true}
 function openSheet(title,html){sheet.querySelector('.sheet-head span').textContent=title;sheet.querySelector('.sheet-text').innerHTML=html;sheet.hidden=false}
 function line(icon,title,sub,act,id=''){return '<button class="line" data-act="'+act+'" data-id="'+esc(id)+'"><span class="leadicon">'+ico(icon)+'</span><span class="linetext"><strong>'+esc(title)+'</strong>'+(sub?'<small>'+esc(sub)+'</small>':'')+'</span>'+ico('chevron-right')+'</button>'}
 function credit(ed=state.edition){const t=editions.find(x=>x.code===ed);if(!t)return'';return '<details class="credit-link"><summary>'+esc(t.code+' · '+t.license)+' · créditos</summary><p>'+esc(t.credit)+'</p><p><a href="'+esc(t.license_url)+'" target="_blank" rel="noopener noreferrer">Licença / edição de origem</a> · <a href="'+esc(t.source_page)+'" target="_blank" rel="noopener noreferrer">Fonte</a></p></details>'}
-async function go(next){const token=++renderEpoch;feedObserver?.disconnect();if(next==='search'||next==='settings'){if(nav!==next)previous=nav}if(nav!==next){focus=false;selected=[]}nav=next;closeSheet();renderChrome();main.scrollTop=0;
+async function go(next){const token=++renderEpoch;feedObserver?.disconnect();if(next==='search'||next==='settings'||next==='devocional'){if(nav!==next)previous=nav}if(nav!==next){focus=false;selected=[]}nav=next;closeSheet();renderChrome();main.scrollTop=0;
  if(next==='feed'){feedRows=[];feedGroups=[];feedEdition=state.edition;cursor=state.resume[state.edition]||0;more=true;loading=false;main.innerHTML='<div class="loader">Carregando passagens…</div>';await loadFeed(token);return}
+ if(next==='devocional'){main.innerHTML='<div class="loader">Carregando…</div>';await paintDevo(token);return}
  if(next==='bible'){main.innerHTML='<div class="loader">Carregando capítulo…</div>';await loadChapter(token);return}
  renderPage();
 }
-function renderPage(keep=false){let y=main.scrollTop;renderChrome();const map={feed:feedPage,bible:biblePage,explore:explorePage,search:searchPage,saved:savedPage,profile:profilePage,settings:settingsPage};main.innerHTML=map[nav]();if(nav==='search'){main.querySelector('.query').value=query;renderResults()}main.scrollTop=keep?y:0;if(nav==='feed')observeFeed();renderSelection()}
+function renderPage(keep=false){let y=main.scrollTop;renderChrome();const map={devocional:()=>'<div class="loader">Carregando…</div>',feed:feedPage,bible:biblePage,explore:explorePage,search:searchPage,saved:savedPage,profile:profilePage,settings:settingsPage};main.innerHTML=map[nav]();if(nav==='devocional')paintDevo();if(nav==='search'){main.querySelector('.query').value=query;renderResults()}main.scrollTop=keep?y:0;if(nav==='feed')observeFeed();renderSelection()}
 function fail(e){main.innerHTML='<div class="error-box">'+esc(e.message)+'<button class="primary" data-act="retry">Tentar novamente</button></div>'}
 async function loadFeed(token=renderEpoch){if(loading||!more)return;loading=true;try{const r=await api('feed',{edition:state.edition,after:cursor,limit:60,extras:state.extras?1:0});await studyReady;if(token!==renderEpoch)return;feedRows.push(...r.verses);feedGroups.push(...groupRows(r.verses));cursor=r.cursor;let next=state.resume[state.edition]||0;for(const v of feedRows){if(v.position<=next)continue;if(!readSet()[key(v)])break;next=v.position}if(next!==(state.resume[state.edition]||0)){state.resume[state.edition]=next;persist()}more=r.more;renderPage(true)}catch(e){if(token===renderEpoch){if(!feedRows.length)fail(e);else toast(e.message)}}finally{if(token===renderEpoch)loading=false}}
 function groupRows(rows){const groups=[];let g=[];for(const v of rows){if(g.length&&(v.book!==g[0].book||v.chapter!==g[0].chapter||g.length>=4||g.reduce((n,x)=>n+x.text.length,0)+v.text.length>500||g[0].position===1)){groups.push(g);g=[]}g.push(v)}if(g.length)groups.push(g);return groups}
@@ -81,7 +83,7 @@ function renderSelection(){selection.hidden=!selected.length||nav!=='bible';dock
 function updateAnnotation(v,patch){const k=key(v);const a={...state.annotations[k],edition:state.edition,verse:v,name:bookName(v.book),...patch};if(!a.color&&!a.note&&!a.favorite)delete state.annotations[k];else state.annotations[k]=a;persist();renderPage(true)}
 function note(v){openSheet('Nota · '+reference(v),'<div class="note-reference">'+esc(v.text)+'</div><label>Sua reflexão</label><textarea class="note-box" id="note-value" maxlength="4000" placeholder="Escreva sua reflexão...">'+esc(annotation(v)?.note||'')+'</textarea><button class="primary" data-act="save-note" data-id="'+v.position+'">Salvar nota</button>')}
 const topics=[{name:'Paz e ansiedade',term:'ansiedade',refs:['Filipenses 4:6–7','Mateus 6:25–34','1 Pedro 5:7']},{name:'Gratidão',term:'gratidão',refs:['1 Tessalonicenses 5:18','Salmos 100']},{name:'Família',term:'família',refs:['Efésios 6:1–4','1 Coríntios 13']},{name:'Perdão',term:'perdão',refs:['Efésios 4:32','Mateus 6:14–15']},{name:'Histórias bíblicas',term:'histórias',refs:['Gênesis 1','1 Samuel 17','Lucas 19:1–10']},{name:'Devocionais',term:'devocional',refs:['Salmos 23','Salmos 46','Mateus 6:25–34']},{name:'Fé e esperança',term:'fé',refs:['Hebreus 11:1','Romanos 15:13','Salmos 23']},{name:'Zaqueu',term:'subiu na árvore',refs:['Lucas 19:1–10']}];
-function explorePage(){return '<div class="content"><button class="searchbar" data-nav="search">'+ico('search')+' Pesquise um tema ou passagem</button><div class="sectiontitle">Explore por tema</div><div class="photo-grid"><button class="tile sea" data-term="ansiedade">Paz e ansiedade</button><button class="tile wheat" data-term="gratidão">Gratidão</button><button class="tile book" data-term="devocional">Devocionais</button><button class="tile story" data-term="histórias">Histórias<br>bíblicas</button></div><div class="sectiontitle">Assuntos</div><div class="chips">'+topics.slice(2,7).map(t=>'<button data-term="'+esc(t.term)+'">'+esc(t.name)+'</button>').join('')+'</div><div class="sectiontitle">Estude as Escrituras</div>'+line('book-open','A criação','Gênesis 1','ref-search','Gênesis 1')+line('book-open','Zaqueu','Lucas 19:1–10','ref-search','Lucas 19:1–10')+'</div>'}
+function explorePage(){return '<div class="content"><button class="searchbar" data-nav="search">'+ico('search')+' Pesquise um tema ou passagem</button><div class="sectiontitle">Explore por tema</div><div class="photo-grid"><button class="tile sea" data-term="ansiedade">Paz e ansiedade</button><button class="tile wheat" data-term="gratidão">Gratidão</button><button class="tile book" data-act="devo-home">Devocionais</button><button class="tile story" data-term="histórias">Histórias<br>bíblicas</button></div><div class="sectiontitle">Assuntos</div><div class="chips">'+topics.slice(2,7).filter(t=>t.term!=='devocional').map(t=>'<button data-term="'+esc(t.term)+'">'+esc(t.name)+'</button>').join('')+'</div><div class="sectiontitle">Estude as Escrituras</div>'+line('book-open','A criação','Gênesis 1','ref-search','Gênesis 1')+line('book-open','Zaqueu','Lucas 19:1–10','ref-search','Lucas 19:1–10')+'</div>'}
 function norm(s){return s.normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase()}
 function searchPage(){return '<div class="content"><div class="searchbar">'+ico('search')+'<input class="query" placeholder="Tema, versículo ou pergunta" aria-label="Pesquisar na Bíblia"><button data-act="clear-search" aria-label="Limpar">'+ico('x')+'</button></div><div class="chips">'+['Homem que subiu na árvore','Ansiedade','Salmos 23','João 3:16'].map(t=>'<button data-term="'+esc(t)+'">'+esc(t)+'</button>').join('')+'</div><div class="results"></div></div>'}
 let resultTab='text';
@@ -131,8 +133,59 @@ function clearData(){openSheet('Apagar conteúdo','<p>Escolha os dados que serã
 function position(n){return (nav==='bible'?readerRows:feedRows).find(v=>v.position===n)}
 root.addEventListener('input',e=>{if(e.target.matches('.query')){query=e.target.value;clearTimeout(searchTimer);searchTimer=setTimeout(runSearch,260)}})
 root.addEventListener('change',e=>{if(e.target.id==='book-pick'||e.target.id==='chapter-pick')updatePicker()})
+// ---------- devocionais (telas ligadas a public/devotional.js) ----------
+let devoProgress=devo.readProgress(),devoView='reader',devoId=null,devoDays={};
+const saveDevo=()=>{if(!devo.writeProgress(devoProgress))toast('O navegador não conseguiu salvar o devocional.')};
+const nowIso=()=>new Date().toISOString();
+async function fillDevoSlot(){const catalog=await devo.loadCatalog();const slot=main.querySelector('#devo-slot');if(!slot||nav!=='explore')return;slot.innerHTML=devo.exploreBlock({catalog,progress:devoProgress,bookName,edition:state.edition})}
+async function loadDevoDay(id){if(!id)return null;devoDays[id]??=await devo.loadDay(id);return devoDays[id]}
+// Decide o que mostrar: primeiro acesso, o que é um devocional, ou o devocional em si.
+async function paintDevo(token){
+ if(token!==undefined&&token!==renderEpoch)return;
+ if(devoView==='intro'){main.innerHTML=devo.introHtml();return}
+ if(devoView==='home'){const catalog=await devo.loadCatalog();if(token!==undefined&&token!==renderEpoch)return;main.innerHTML=devo.homeHtml({catalog,progress:devoProgress,bookName,edition:state.edition});return}
+ if(devoView==='what'){main.innerHTML=devo.whatHtml();return}
+ const day=await loadDevoDay(devoId);
+ if(token!==undefined&&token!==renderEpoch)return;
+ if(!day){main.innerHTML='<div class="devo-card"><p class="devo-muted">Os primeiros devocionais serão publicados em breve.</p></div>';return}
+ if(devoView==='done'){main.innerHTML=devo.doneHtml(day);return}
+ const verses=await devo.passageVerses(day.mainPassage[0],state.edition);
+ const step=devoProgress.items[day.id]?.step??0;
+ main.innerHTML=devo.readerHtml({day,verses,bookName,progress:devoProgress,mode:devoProgress.mode,step,credit:credit()});
+}
+async function nextDevoId(){const cat=await devo.loadCatalog();return cat?devo.nextDevotional(cat,devoProgress)?.id||null:null}
+async function devoAct(b){
+ const act=b.dataset.act,id=b.dataset.id;
+ if(id)devoId=id;
+ if(act==='devo-home'){
+  devoId=await nextDevoId();
+  devoView=!Object.keys(devoProgress.items).length?'intro':'home';
+  await go('devocional');return;
+ }
+ if(act==='devo-what'){devoView='what';devoId=await nextDevoId();await go('devocional');return}
+ if(act==='devo-start'){
+  if(!Object.keys(devoProgress.items).length){devoView='intro';await go('devocional');return}
+  devoView='reader';devoProgress=devo.openItem(devoProgress,id,nowIso());saveDevo();await go('devocional');return;
+ }
+ if(act==='devo-open'){devoView='reader';devoProgress=devo.openItem(devoProgress,id,nowIso());saveDevo();await go('devocional');return}
+ if(act==='devo-onboard'){
+  const choice=b.dataset.choice;
+  if(choice==='later'){await go(previous==='devocional'?'explore':previous);return}
+  devoId=devoId||await nextDevoId();devoView='reader';
+  // Sem devocional publicado, não gravamos a escolha: a orientação continua disponível quando houver conteúdo.
+  if(!devoId){await go('devocional');return}
+  devoProgress={...devoProgress,onboarding:'completed',mode:choice==='new'?'guided':'free'};
+  devoProgress=devo.openItem(devoProgress,devoId,nowIso());
+  saveDevo();await go('devocional');return;
+ }
+ if(act==='devo-mode'){devoProgress={...devoProgress,mode:b.dataset.mode};saveDevo();await paintDevo();return}
+ if(act==='devo-step'){devoProgress=devo.setStep(devoProgress,id,Number(b.dataset.step));saveDevo();await paintDevo();main.scrollTop=0;return}
+ if(act==='devo-complete'){devoProgress=devo.markCompleted(devoProgress,id,nowIso());saveDevo();devoView='done';await paintDevo();main.scrollTop=0;return}
+}
+root.addEventListener('input',e=>{const t=e.target;if(!t.dataset||!t.dataset.devoNote)return;devoProgress=devo.setNote(devoProgress,t.dataset.id,t.dataset.devoNote,t.value,nowIso());saveDevo()});
 root.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const id=b.dataset.id,n=Number(id),act=b.dataset.act;
  try{
+ if(act&&act.startsWith('devo-')){await devoAct(b);return}
  if(b.dataset.nav){await go(b.dataset.nav);if(nav==='search')runSearch();return}
  if(b.dataset.term){query=b.dataset.term;await go('search');runSearch();return}
  if(b.dataset.resultTab){resultTab=b.dataset.resultTab;renderResults();return}

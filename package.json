@@ -1,1 +1,16 @@
-{"name":"habito-novo-firebase","version":"0.2.0","private":true,"type":"module","scripts":{"start":"node dev-server.mjs","test":"node --test tests/*.test.mjs","deploy":"firebase deploy --only hosting,firestore"},"engines":{"node":">=20"}}
+{
+  "name": "habito-novo-firebase",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node dev-server.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "deploy": "node scripts/build-devocionais.mjs && firebase deploy --only hosting,firestore",
+    "build:devocionais": "node scripts/build-devocionais.mjs",
+    "build:devocionais:preview": "node scripts/build-devocionais.mjs --include-drafts"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
