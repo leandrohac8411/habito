@@ -1,7 +1,7 @@
 import {bibleApi,downloadEdition} from './bible-data.js';
 import {createCloud,configured,enableApple} from './cloud-sync.js';
 import {importGuest} from './sync-model.js';
-import {renderShareCard,toBlob} from './share-card.js';
+import {renderShareCard,toBlob,TEMPLATE_NAMES,FONT_OPTIONS,PALETTES} from './share-card.js';
 import {icons} from './icons.js';
 import * as devo from './devotional.js';
 const root=document.querySelector('#app'),phone=root.querySelector('.phone'),main=root.querySelector('main'),dock=root.querySelector('.dock'),sheet=root.querySelector('.sheet'),selection=root.querySelector('.selection'),header=root.querySelector('header');
@@ -61,7 +61,7 @@ function feedIntro(first){const s=studyData[first.book+':'+first.chapter];if(!s?
 const PHOTOS=['/assets/coast.jpg','/assets/wheat.jpg',...Array.from({length:15},(_,i)=>'/assets/capitulos/'+String(i+1).padStart(2,'0')+'.jpg')];
 function feedCard(g){const first=g[0],id=first.position,all=g.every(v=>readSet()[key(v)]),photo=first.verse_start===1&&first.chapter===1,photoPick=PHOTOS[((books.find(b=>b.code===first.book)?.canon_order||1)-1)%PHOTOS.length];
  let body=g.map(v=>verseHtml(v,g.length>1)).join(' ');
- return '<article data-group="'+id+'">'+(photo?'<div class="bookcover" style="background-image:linear-gradient(0deg,#06131fc2,#07162520 90%),url(\''+photoPick+'\')"><span>'+esc(bookName(first.book))+'</span></div>':'')+'<div class="textpost"><div class="imgref">'+esc(groupRef(g)+' · '+state.edition)+'</div><div class="verse-art">'+body+'</div></div><div class="actions"><button data-act="share-group" data-id="'+id+'" aria-label="Compartilhar">'+ico('send')+'</button><button data-act="open-position" data-id="'+id+'" aria-label="Abrir na Bíblia">'+ico('book-open')+'</button><button class="'+(annotation(first)?.favorite?'on':'')+'" data-act="favorite-position" data-id="'+id+'" aria-label="Salvar">'+ico('bookmark')+'</button></div><div class="caption">'+(studyData[first.book+':'+first.chapter]?.intro?feedIntro(first):(contexts[first.book+':'+first.chapter]&&first.verse_start===1?'<p>'+esc(contexts[first.book+':'+first.chapter])+'</p>':''))+g.map(v=>annotation(v)?.note?'<div class="readsync">'+ico('notebook-pen')+'<span>'+esc(annotation(v).note)+'</span></div>':'').join('')+g.map(v=>studyNotes(first.book,first.chapter,v.verse_start)).join('')+'</div><button class="readbtn '+(all?'done':'')+'" data-act="read-group" data-id="'+id+'">'+ico(all?'check-circle-2':'check')+(all?'Lido':'Marcar como lido')+'</button>'+credit()+'</article>'
+ return '<article data-group="'+id+'">'+(photo?'<div class="bookcover" style="background-image:linear-gradient(0deg,#06131fc2,#07162520 90%),url(\''+photoPick+'\')"><span>'+esc(bookName(first.book))+'</span></div>':'')+'<div class="textpost"><div class="imgref">'+esc(groupRef(g)+' · '+state.edition)+'</div><div class="verse-art">'+body+'</div></div><div class="actions"><button data-act="share-group" data-id="'+id+'" aria-label="Compartilhar">'+ico('send')+'</button><button data-act="assist-group" data-id="'+id+'" aria-label="Assistente Bíblico">'+ico('sparkles')+'</button><button data-act="open-position" data-id="'+id+'" aria-label="Abrir na Bíblia">'+ico('book-open')+'</button><button class="'+(annotation(first)?.favorite?'on':'')+'" data-act="favorite-position" data-id="'+id+'" aria-label="Salvar">'+ico('bookmark')+'</button></div><div class="caption">'+(studyData[first.book+':'+first.chapter]?.intro?feedIntro(first):(contexts[first.book+':'+first.chapter]&&first.verse_start===1?'<p>'+esc(contexts[first.book+':'+first.chapter])+'</p>':''))+g.map(v=>annotation(v)?.note?'<div class="readsync">'+ico('notebook-pen')+'<span>'+esc(annotation(v).note)+'</span></div>':'').join('')+g.map(v=>studyNotes(first.book,first.chapter,v.verse_start)).join('')+'</div><button class="readbtn '+(all?'done':'')+'" data-act="read-group" data-id="'+id+'">'+ico(all?'check-circle-2':'check')+(all?'Lido':'Marcar como lido')+'</button>'+credit()+'</article>'
 }
 function feedPage(){const n=readCount(),t=total(),percent=t?n/t*100:0;return '<div class="readingtop"><div class="progress-label"><button data-act="translations">'+esc(state.edition)+' '+ico('chevron-down')+'</button><small>'+n.toLocaleString('pt-BR')+' / '+t.toLocaleString('pt-BR')+' registros lidos</small></div><div class="track" style="margin:9px 0 0"><div style="width:'+percent+'%"></div></div></div>'+feedGroups.map(feedCard).join('')+(more?'<button class="feed-load" data-act="load-more" id="feed-more">Carregar próximos trechos</button>':'<div class="empty">Você chegou ao fim desta edição. '+(n===t?'Leitura concluída!':'Consulte sua jornada no Perfil.')+'</div>') }
 function observeFeed(){feedObserver?.disconnect();const b=main.querySelector('#feed-more');if(b&&'IntersectionObserver'in window){feedObserver=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)&&!loading)loadFeed()},{root:main,rootMargin:'250px'});feedObserver.observe(b)}}
@@ -114,20 +114,66 @@ async function updatePicker(first=false){const b=sheet.querySelector('#book-pick
 let pendingShare=null;
 // Rótulo da referência: intervalo contínuo (Rute 4:4–6) ou lista (Rute 4:4, 6).
 function labelFor(vs){if(vs.length===1||vs.every((v,i)=>i===0||v.verse_start===vs[i-1].verse_end+1))return groupRef(vs);return bookName(vs[0].book)+' '+vs[0].chapter+':'+vs.map(v=>v.verse_start+(v.verse_end!==v.verse_start?'–'+v.verse_end:'')).join(', ')}
+// Estúdio de compartilhamento: modelo, cor e fonte mudam a prévia na hora.
+let shareCtx=null,shareOpts={tpl:0,font:'serif',color:0},shareTok=0;
 async function shareCardSheet(verses){
  if(!verses?.length)return;
- const title=labelFor(verses);
- openSheet('Imagem para compartilhar','<div class="notice">Gerando imagem…</div>');
+ shareCtx={verses,title:labelFor(verses),ed:currentEdition()};
+ openSheet('Imagem para compartilhar',studioHtml());
+ await paintShare();
+}
+function studioHtml(){
+ const {tpl,font,color}=shareOpts;
+ return '<div class="share-studio"><img class="share-preview" id="share-img" alt="Prévia da imagem">'
+  +'<div class="share-nav"><button class="share-arrow" data-act="share-tpl" data-id="-1" aria-label="Modelo anterior">‹</button>'
+  +'<div><small>Modelo '+(tpl+1)+' de '+TEMPLATE_NAMES.length+'</small><strong id="share-tpl-name">'+esc(TEMPLATE_NAMES[tpl])+'</strong></div>'
+  +'<button class="share-arrow" data-act="share-tpl" data-id="1" aria-label="Próximo modelo">›</button></div>'
+  +'<div class="share-row"><label>Cor</label><div class="share-swatches">'+PALETTES.map((p,i)=>'<button class="share-swatch'+(i===color?' on':'')+'" style="background:'+p.bg+'" data-act="share-color" data-id="'+i+'" aria-label="'+p.name+'"></button>').join('')+'</div></div>'
+  +'<div class="share-row"><label>Fonte</label><div class="share-fonts">'+FONT_OPTIONS.map(f=>'<button class="share-font f-'+f.key+(f.key===font?' on':'')+'" data-act="share-font" data-id="'+f.key+'">'+f.label+'</button>').join('')+'</div></div>'
+  +'<div class="share-actions"><button class="primary" data-act="share-image">Compartilhar</button><button class="feed-load" data-act="download-image">Baixar PNG</button></div></div>';
+}
+async function paintShare(){
+ if(!shareCtx)return;
+ const tok=++shareTok,{verses,title,ed}=shareCtx,{tpl,font,color}=shareOpts;
+ const name=sheet.querySelector('#share-tpl-name');
+ if(name){
+  name.textContent=TEMPLATE_NAMES[tpl];
+  sheet.querySelector('.share-nav small').textContent='Modelo '+(tpl+1)+' de '+TEMPLATE_NAMES.length;
+  sheet.querySelectorAll('.share-swatch').forEach((el,i)=>el.classList.toggle('on',i===color));
+  sheet.querySelectorAll('.share-font').forEach(el=>el.classList.toggle('on',el.dataset.id===font));
+ }
  try{
-  const canvas=await renderShareCard({verses,reference:title,edition:currentEdition()});
+  const canvas=await renderShareCard({verses,reference:title,edition:ed,template:tpl,font,color});
   const blob=await toBlob(canvas);
-  const ed=currentEdition();
+  if(tok!==shareTok)return;
   pendingShare={blob,title,credit:ed.title+' · '+ed.license,name:'habito-novo-'+title.replace(/[^\p{L}\p{N}]+/gu,'-').toLowerCase()+'.png'};
-  sheet.querySelector('.sheet-text').innerHTML='<img class="share-preview" src="'+URL.createObjectURL(blob)+'" alt="Prévia da imagem"><div class="share-actions"><button class="primary" data-act="share-image">Compartilhar</button><button class="feed-load" data-act="download-image">Baixar PNG</button></div>';
+  const img=sheet.querySelector('#share-img');
+  if(img){if(img.dataset.url)URL.revokeObjectURL(img.dataset.url);img.dataset.url=URL.createObjectURL(blob);img.src=img.dataset.url}
  }catch{toast('Não foi possível gerar a imagem.')}
 }
 function downloadShare(){if(!pendingShare)return;const a=document.createElement('a');a.href=URL.createObjectURL(pendingShare.blob);a.download=pendingShare.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 async function nativeShare(){if(!pendingShare)return;const file=new File([pendingShare.blob],pendingShare.name,{type:'image/png'});if(navigator.canShare?.({files:[file]}))await navigator.share({files:[file],title:pendingShare.title,text:pendingShare.credit}).catch(()=>{});else downloadShare()}
+// Assistente Bíblico: reflexão ou contexto gerados pela função /api/assist (Groq).
+let assistCtx=null;
+function assistOptions(){return '<div class="assist-options"><button class="assist-opt" data-act="assist-run" data-id="reflection"><strong>Criar reflexão</strong><span>Uma reflexão sobre o trecho</span></button><button class="assist-opt" data-act="assist-run" data-id="context"><strong>Assistente Bíblico</strong><span>Contexto e palavras-chave</span></button></div>'}
+function assistSheet(vs){
+ if(!vs?.length)return;
+ assistCtx={vs,ref:labelFor(vs)};
+ openSheet('Assistente Bíblico','<p class="assist-intro">'+esc(assistCtx.ref)+'</p>'+assistOptions());
+}
+async function runAssist(mode){
+ if(!assistCtx)return;
+ const {vs,ref}=assistCtx, box=sheet.querySelector('.sheet-text');
+ box.innerHTML='<div class="notice">Pensando…</div>';
+ try{
+  const r=await fetch('/api/assist',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mode,reference:ref,text:vs.map(v=>v.text).join(' ')})});
+  const data=await r.json().catch(()=>({}));
+  if(!r.ok)throw new Error(data.error||'Não foi possível gerar agora.');
+  box.innerHTML='<div class="assist-result">'+data.text.split(/\n\n+/).map(p=>'<p>'+esc(p)+'</p>').join('')+'</div><button class="feed-load" data-act="assist-back">Voltar</button>';
+ }catch(e){
+  box.innerHTML='<div class="notice">'+esc(e.message||'Não foi possível gerar agora.')+'</div>'+assistOptions();
+ }
+}
 const thumbs=new Map();
 async function fillThumbs(){const token=query,rows=searchRows.slice(0,12),ed=state.edition;for(let i=0;i<rows.length;i++){if(nav!=='search'||resultTab!=='images'||query!==token)return;const v=rows[i],k=ed+':'+key(v,ed);let url=thumbs.get(k);if(!url){const c=await renderShareCard({verses:[v],reference:reference(v),edition:currentEdition(),scale:.32});url=c.toDataURL('image/png');thumbs.set(k,url)}const el=main.querySelector('[data-thumb="'+i+'"]');if(el)el.innerHTML='<img src="'+url+'" alt="'+esc(reference(v))+'">'}}
 function exportData(){const blob=new Blob([JSON.stringify({version:1,exportedAt:new Date().toISOString(),state,translationCredits:editions},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='habito-novo-meus-dados.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
@@ -216,6 +262,12 @@ root.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b
  case'note':note(position(n));break;case'save-note':{const val=sheet.querySelector('#note-value').value.trim();updateAnnotation(position(n),{note:val});closeSheet();selected=[];renderPage(true);break}
  case'prev-chapter':case'next-chapter':{const i=books.findIndex(x=>x.code===book);if(act==='next-chapter'){if(chapter<books[i].chapters)chapter++;else if(i+1<books.length){book=books[i+1].code;chapter=1}}else{if(chapter>1)chapter--;else if(i>0){book=books[i-1].code;chapter=books[i-1].chapters}}await go('bible');break}
  case'share-group':await shareCardSheet(findGroup(n)||[]);break;
+ case'assist-group':assistSheet(findGroup(n)||[]);break;
+ case'assist-run':await runAssist(b.dataset.id);break;
+ case'assist-back':openSheet('Assistente Bíblico','<p class="assist-intro">'+esc(assistCtx?.ref||'')+'</p>'+assistOptions());break;
+ case'share-tpl':shareOpts.tpl=(shareOpts.tpl+n+TEMPLATE_NAMES.length)%TEMPLATE_NAMES.length;await paintShare();break;
+ case'share-color':shareOpts.color=n;await paintShare();break;
+ case'share-font':shareOpts.font=b.dataset.id;await paintShare();break;
  case'share-image':await nativeShare();break;case'download-image':downloadShare();break;
  case'share-selected':if(selected.length)await shareCardSheet(sortedSel());break;
  case'ref-search':query=id;await go('search');runSearch();break;case'clear-search':query='';searchRows=[];renderPage();break;case'search-hit':await openVerse(searchRows[n]);break;case'search-share':await shareCardSheet([searchRows[n]]);break;
