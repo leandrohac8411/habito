@@ -155,7 +155,7 @@ function downloadShare(){if(!pendingShare)return;const a=document.createElement(
 async function nativeShare(){if(!pendingShare)return;const file=new File([pendingShare.blob],pendingShare.name,{type:'image/png'});if(navigator.canShare?.({files:[file]}))await navigator.share({files:[file],title:pendingShare.title,text:pendingShare.credit}).catch(()=>{});else downloadShare()}
 // Assistente Bíblico: reflexão ou contexto gerados pela função /api/assist (Groq).
 let assistCtx=null;
-function assistOptions(){return '<div class="assist-options"><button class="assist-opt" data-act="assist-run" data-id="reflection"><strong>Criar reflexão</strong><span>Uma reflexão sobre o trecho</span></button><button class="assist-opt" data-act="assist-run" data-id="context"><strong>Assistente Bíblico</strong><span>Contexto e palavras-chave</span></button></div>'}
+function assistOptions(){return '<div class="assist-options"><button class="assist-opt" data-act="assist-run" data-id="reflection">'+ico('lightbulb')+'<span class="assist-txt"><strong>Criar reflexão</strong><small>Uma reflexão sobre o versículo</small></span></button><button class="assist-opt" data-act="assist-run" data-id="context">'+ico('sparkles')+'<span class="assist-txt"><strong>Assistente Bíblico</strong><small>Contexto e palavras-chave</small></span></button></div>'}
 function assistSheet(vs){
  if(!vs?.length)return;
  assistCtx={vs,ref:labelFor(vs)};

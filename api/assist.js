@@ -3,7 +3,8 @@
 // GROQ_MODEL é opcional; se não existir, usa o modelo padrão abaixo.
 
 const GROQ_URL = 'https://api.groq.com/openai/v1/chat/completions';
-const DEFAULT_MODEL = 'llama-3.3-70b-versatile';
+// Padrão: o Llama 3.3 70B não está liberado para esta conta; o gpt-oss-120b está.
+const DEFAULT_MODEL = 'openai/gpt-oss-120b';
 const MAX_TEXT = 3000;
 const MAX_REF = 120;
 
@@ -28,6 +29,13 @@ export function validate(body) {
   return null;
 }
 
+// Monta o corpo da chamada. Modelos gpt-oss raciocinam antes de responder: pedimos raciocínio baixo e mais tokens.
+export function buildRequest(model, mode, reference, text) {
+  const body = { model, temperature: 0.6, max_tokens: 2000, messages: buildMessages(mode, reference, text) };
+  if (model.startsWith('openai/gpt-oss')) body.reasoning_effort = 'low';
+  return body;
+}
+
 export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'Use POST.' });
 
@@ -42,12 +50,7 @@ export default async function handler(req, res) {
     upstream = await fetch(GROQ_URL, {
       method: 'POST',
       headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        model: process.env.GROQ_MODEL || DEFAULT_MODEL,
-        temperature: 0.6,
-        max_tokens: 700,
-        messages: buildMessages(req.body.mode, req.body.reference.trim(), req.body.text.trim()),
-      }),
+      body: JSON.stringify(buildRequest(process.env.GROQ_MODEL || DEFAULT_MODEL, req.body.mode, req.body.reference.trim(), req.body.text.trim())),
     });
   } catch {
     return res.status(502).json({ error: 'Não consegui falar com a IA. Tente de novo.' });
@@ -55,7 +58,8 @@ export default async function handler(req, res) {
   if (!upstream.ok) return res.status(502).json({ error: 'A IA não respondeu. Tente de novo.' });
 
   const data = await upstream.json().catch(() => null);
-  const text = data?.choices?.[0]?.message?.content?.trim();
+  // O app mostra texto puro: tira marcadores de Markdown que o modelo costuma usar.
+  const text = data?.choices?.[0]?.message?.content?.trim().replace(/\*\*(.+?)\*\*/g, '$1').replace(/^#+\s*/gm, '');
   if (!text) return res.status(502).json({ error: 'A IA devolveu uma resposta vazia.' });
 
   return res.status(200).json({ text });
