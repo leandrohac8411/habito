@@ -161,6 +161,32 @@ function assistSheet(vs){
  assistCtx={vs,ref:labelFor(vs)};
  openSheet('Assistente Bíblico','<p class="assist-intro">'+esc(assistCtx.ref)+'</p>'+assistOptions());
 }
+// Monta a resposta estruturada: título, seções (ou parágrafos) e palavras-chave.
+function assistDoc(d,quote=''){
+ const ps=a=>(Array.isArray(a)?a:[]).map(p=>'<p>'+esc(p)+'</p>').join('');
+ if(Array.isArray(d.explicacao)){
+  // estudo completo: versículo em destaque, título, seções nomeadas
+  const sec=(t,body)=>body?'<section><h3>'+t+'</h3>'+body+'</section>':'';
+  const pers=(d.personagens||[]).map(p=>'<div><dt>'+esc(p.nome||'')+'</dt><dd>'+esc(p.descricao||'')+'</dd></div>').join('');
+  return '<article class="assist-doc assist-study">'
+   +'<div class="assist-kicker">Assistente Bíblico</div>'
+   +'<h2 class="assist-title">'+esc(d.titulo||'')+'</h2>'
+   +'<div class="assist-divider"><i></i></div>'
+   +(quote?'<blockquote class="assist-quote">'+esc(quote)+'</blockquote>':'')
+   +sec('Introdução',ps(d.introducao))
+   +sec('Contexto histórico-cultural e autoria',ps(d.contexto))
+   +sec('Personagens e locais',pers?'<dl class="assist-kw">'+pers+'</dl>':'')
+   +sec('Explicação e significado do texto',ps(d.explicacao))
+   +sec('Teologia da passagem',ps(d.teologia))
+   +sec('Devocional',ps(d.devocional))
+   +'</article>';
+ }
+ const head='<h2>'+esc(d.titulo||'')+'</h2>';
+ if(Array.isArray(d.paragrafos))return '<article class="assist-doc">'+head+ps(d.paragrafos)+'</article>';
+ const secs=(d.secoes||[]).map(s=>'<section><h3>'+esc(s.titulo||'')+'</h3>'+ps(s.paragrafos)+'</section>').join('');
+ const kws=(d.palavras||[]).length?'<h3 class="assist-kw-h">Palavras-chave</h3><dl class="assist-kw">'+d.palavras.map(k=>'<div><dt>'+esc(k.palavra||'')+'</dt><dd>'+esc(k.significado||'')+'</dd></div>').join('')+'</dl>':'';
+ return '<article class="assist-doc">'+head+secs+kws+'</article>';
+}
 async function runAssist(mode){
  if(!assistCtx)return;
  const {vs,ref}=assistCtx, box=sheet.querySelector('.sheet-text');
@@ -169,7 +195,8 @@ async function runAssist(mode){
   const r=await fetch('/api/assist',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mode,reference:ref,text:vs.map(v=>v.text).join(' ')})});
   const data=await r.json().catch(()=>({}));
   if(!r.ok)throw new Error(data.error||'Não foi possível gerar agora.');
-  box.innerHTML='<div class="assist-result">'+data.text.split(/\n\n+/).map(p=>'<p>'+esc(p)+'</p>').join('')+'</div><button class="feed-load" data-act="assist-back">Voltar</button>';
+  const doc=data.data?assistDoc(data.data,vs.map(v=>v.text).join(' ')):'<div class="assist-result">'+String(data.text||'').split(/\n\n+/).map(p=>'<p>'+esc(p)+'</p>').join('')+'</div>';
+  box.innerHTML=doc+'<button class="feed-load" data-act="assist-back">Voltar</button>';
  }catch(e){
   box.innerHTML='<div class="notice">'+esc(e.message||'Não foi possível gerar agora.')+'</div>'+assistOptions();
  }

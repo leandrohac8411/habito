@@ -28,7 +28,7 @@ test('rejeita modo desconhecido, texto vazio e texto longo', () => {
 test('mensagens levam o modo, a referência e o texto', () => {
   const msgs = buildMessages('context', 'Salmos 23:1', 'O Senhor é o meu pastor.');
   assert.equal(msgs[0].role, 'system');
-  assert.match(msgs[1].content, /palavras-chave/);
+  assert.match(msgs[1].content, /explicacao/);
   assert.match(msgs[1].content, /Referência: Salmos 23:1/);
   assert.match(msgs[1].content, /O Senhor é o meu pastor\./);
 });
@@ -56,4 +56,29 @@ test('sem GROQ_API_KEY volta 500 e não expõe a chave', async () => {
   } finally {
     if (saved !== undefined) process.env.GROQ_API_KEY = saved;
   }
+});
+
+import { parseAssist } from '../api/assist.js';
+
+test('lê JSON de reflexão, mesmo dentro de cerca de código', () => {
+  const out = parseAssist('```json\n{"titulo":"Deus cria","paragrafos":["Um.","Dois."]}\n```', 'reflection');
+  assert.equal(out.data.titulo, 'Deus cria');
+  assert.equal(out.data.paragrafos.length, 2);
+});
+
+test('lê JSON de estudo completo (contexto) com personagens', () => {
+  const out = parseAssist('{\"titulo\":\"T\",\"explicacao\":[\"p\"],\"personagens\":[{\"nome\":\"Davi\",\"descricao\":\"rei\"}]}', 'context');
+  assert.equal(out.data.explicacao[0], 'p');
+  assert.equal(out.data.personagens[0].nome, 'Davi');
+});
+
+test('sem JSON válido, cai no texto sem marcadores', () => {
+  const out = parseAssist('**Contexto**\n\nTexto simples.', 'context');
+  assert.equal(out.data, undefined);
+  assert.equal(out.text, 'Contexto\n\nTexto simples.');
+});
+
+test('JSON com formato errado cai no texto', () => {
+  const out = parseAssist('{"outra":"coisa"}', 'reflection');
+  assert.ok(out.text);
 });
