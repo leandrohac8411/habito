@@ -32,6 +32,22 @@ const ensureFonts = () => fontsReady ??= Promise.all([
   document.fonts.load('italic 400 40px Literata'),
 ]).catch(() => {});
 
+// Logo do app (public/assets/logo.png), carregada uma vez.
+let logoPromise;
+const loadLogo = () => logoPromise ??= new Promise(resolve => {
+  const img = new Image();
+  img.onload = () => resolve(img);
+  img.onerror = () => resolve(null);
+  img.src = '/assets/logo.png';
+});
+
+// Desenha a logo com altura h; align 'center' centraliza em x.
+function drawLogo(ctx, logo, x, y, h = 96, align = 'left') {
+  if (!logo) return;
+  const w = h * logo.width / logo.height;
+  ctx.drawImage(logo, align === 'center' ? x - w / 2 : x, y, w, h);
+}
+
 // Letra inicial: maior e em negrito, na cor de destaque.
 const dropFont = (fk, size) => `700 ${Math.round(size * 1.7)}px ${fk === 'sans' ? SANS : 'Literata, Georgia, "Times New Roman", serif'}`;
 const bodyFont = (fk, size) => fk === 'sans'
@@ -142,8 +158,7 @@ const rr = (ctx, x, y, w, h, r) => {
 // 0 · Estúdio: ponto de marca, número do versículo à direita, rodapé com filete.
 function estudio(ctx, d) {
   const { pal } = d;
-  ctx.fillStyle = pal.accent;
-  ctx.beginPath(); ctx.arc(102, 118, 9, 0, Math.PI * 2); ctx.fill();
+  drawLogo(ctx, d.logo, 96, 96, 96);
   label(ctx, 'Nº ' + d.verses[0].verse_start, W - 96, 126, { size: 30, color: pal.muted, align: 'right', spacing: 2, weight: 500 });
 
   const laid = fit(ctx, d.tokens, 888, 700, d.fk);
@@ -186,7 +201,7 @@ function caderno(ctx, d) {
   // margem
   ctx.globalAlpha = 0.55; ctx.fillStyle = pal.accent; ctx.fillRect(164, 150, 2, 1000); ctx.globalAlpha = 1;
 
-  label(ctx, 'HÁBITO NOVO', 200, 178, { size: 22, color: pal.muted, spacing: 3 });
+  drawLogo(ctx, d.logo, 200, 124, 52);
   label(ctx, d.edition.code, W - 96, 178, { size: 22, color: pal.muted, align: 'right', spacing: 2 });
 
   drawText(ctx, laid, { x: 200, y: top, w: 760, ink: pal.ink, accent: pal.accent });
@@ -198,6 +213,7 @@ function caderno(ctx, d) {
 // 3 · Centro: tudo centralizado, com um traço acima e a referência embaixo.
 function centro(ctx, d) {
   const { pal } = d;
+  drawLogo(ctx, d.logo, W / 2, 96, 96, 'center');
   ctx.fillStyle = pal.accent; ctx.fillRect(W / 2 - 30, 200, 60, 4);
   const laid = fit(ctx, d.tokens, 800, 760, d.fk);
   drawText(ctx, laid, { x: (W - 800) / 2, y: 260 + (760 - laid.h) / 2, w: 800, align: 'center', ink: pal.ink, accent: pal.accent });
@@ -227,6 +243,7 @@ function nota(ctx, d) {
   ctx.fill();
   ctx.restore();
 
+  drawLogo(ctx, d.logo, 150, 150, 80);
   ctx.globalAlpha = 0.9;
   label(ctx, '“', 132, 470, { size: 230, color: pal.accent, weight: 400, spacing: 0, family: 'Literata, Georgia, serif' });
   ctx.globalAlpha = 1;
@@ -241,7 +258,7 @@ function nota(ctx, d) {
 const TEMPLATES = [estudio, margem, caderno, centro, faixa, nota];
 
 export async function renderShareCard({ verses, reference, edition, scale = 1, template = 0, font = 'serif', color = 0 }) {
-  await ensureFonts();
+  const [, logo] = await Promise.all([ensureFonts(), loadLogo()]);
   const canvas = document.createElement('canvas');
   canvas.width = W * scale;
   canvas.height = H * scale;
@@ -256,7 +273,7 @@ export async function renderShareCard({ verses, reference, edition, scale = 1, t
   ctx.fillStyle = template === 5 ? pal.rule : pal.bg;
   ctx.fillRect(0, 0, W, H);
 
-  tpl(ctx, { verses, reference, edition, pal, fk, tokens: tokensFor(verses) });
+  tpl(ctx, { verses, reference, edition, pal, fk, logo, tokens: tokensFor(verses) });
   return canvas;
 }
 
