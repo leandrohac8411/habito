@@ -41,11 +41,12 @@ const loadLogo = () => logoPromise ??= new Promise(resolve => {
   img.src = '/assets/logo.png';
 });
 
-// Desenha a logo com altura h; align 'center' centraliza em x.
+// Desenha a logo com altura h; align 'center' centraliza em x, 'right' alinha a borda direita em x.
 function drawLogo(ctx, logo, x, y, h = 96, align = 'left') {
   if (!logo) return;
   const w = h * logo.width / logo.height;
-  ctx.drawImage(logo, align === 'center' ? x - w / 2 : x, y, w, h);
+  const left = align === 'center' ? x - w / 2 : align === 'right' ? x - w : x;
+  ctx.drawImage(logo, left, y, w, h);
 }
 
 // Letra inicial: maior e em negrito, na cor de destaque.
@@ -174,7 +175,8 @@ function estudio(ctx, d) {
 function margem(ctx, d) {
   const { pal } = d;
   ctx.fillStyle = pal.rule; ctx.fillRect(300, 150, 2, 1050);
-  label(ctx, String(d.verses[0].verse_start), 96, 180, { size: 46, color: pal.accent, weight: 700, spacing: 0, family: SANS });
+  drawLogo(ctx, d.logo, 96, 96, 60);
+  label(ctx, String(d.verses[0].verse_start), 96, 214,{ size: 46, color: pal.accent, weight: 700, spacing: 0, family: SANS });
   ctx.save();
   ctx.translate(236, 1200);
   ctx.rotate(-Math.PI / 2);
@@ -201,8 +203,8 @@ function caderno(ctx, d) {
   // margem
   ctx.globalAlpha = 0.55; ctx.fillStyle = pal.accent; ctx.fillRect(164, 150, 2, 1000); ctx.globalAlpha = 1;
 
-  drawLogo(ctx, d.logo, 200, 124, 52);
-  label(ctx, d.edition.code, W - 96, 178, { size: 22, color: pal.muted, align: 'right', spacing: 2 });
+  label(ctx, d.edition.code, 200, 178, { size: 22, color: pal.muted, spacing: 2 });
+  drawLogo(ctx, d.logo, W - 96, 116, 64, 'right');
 
   drawText(ctx, laid, { x: 200, y: top, w: 760, ink: pal.ink, accent: pal.accent });
 
@@ -230,6 +232,12 @@ function faixa(ctx, d) {
   const laid = fit(ctx, d.tokens, 888, 660, d.fk);
   drawText(ctx, laid, { x: 96, y: 380 + (660 - laid.h) / 2, w: 888, ink: pal.ink, accent: pal.accent });
   ctx.fillStyle = pal.rule; ctx.fillRect(96, 1140, 888, 2);
+  // logo no canto inferior direito, numa placa branca (a logo tem fundo branco)
+  if (d.logo) {
+    const h = 64, w = h * d.logo.width / d.logo.height;
+    ctx.fillStyle = '#ffffff'; rr(ctx, W - 96 - w - 10, 1162 - 10, w + 20, h + 20, 14); ctx.fill();
+    drawLogo(ctx, d.logo, W - 96 - w, 1162, h);
+  }
   credit(ctx, d, 96, 1196);
 }
 
@@ -243,7 +251,7 @@ function nota(ctx, d) {
   ctx.fill();
   ctx.restore();
 
-  drawLogo(ctx, d.logo, 150, 150, 80);
+  drawLogo(ctx, d.logo, W - 150, 150, 96, 'right');
   ctx.globalAlpha = 0.9;
   label(ctx, '“', 132, 470, { size: 230, color: pal.accent, weight: 400, spacing: 0, family: 'Literata, Georgia, serif' });
   ctx.globalAlpha = 1;
