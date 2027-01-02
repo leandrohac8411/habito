@@ -46,10 +46,10 @@ function applyReaderBg(){const s=phone.style,props=['--bg','--fg','--soft','--li
  if(o.img){s.setProperty('background-image','linear-gradient(rgba(8,14,20,.42),rgba(8,14,20,.6)),url("'+o.img+'")');s.setProperty('background-size','cover');s.setProperty('background-position','center');s.setProperty('--bg','#1b2026')}
  else{s.setProperty('background-color',o.bg);s.setProperty('--bg',o.bg)}
  s.setProperty('--fg',o.fg);s.setProperty('--soft',o.soft);s.setProperty('--line',o.line);s.setProperty('--card',o.card);s.setProperty('--accent',o.accent)}
-function renderChrome(){phone.className='phone '+(nav==='bible'?state.readerTheme+' reader-mode'+(focus?' focus-mode':''):state.theme);if(nav==='feed'&&main.scrollTop>20)phone.classList.add('compact');applyReaderBg();main.classList.toggle('devo-screen',nav==='devocional');
+function renderChrome(){phone.className='phone '+(nav==='bible'?state.readerTheme+' reader-mode'+(focus?' focus-mode':''):state.theme);if(nav==='feed'){phone.classList.add('feed-mode');if(main.scrollTop>20)phone.classList.add('compact')}applyReaderBg();main.classList.toggle('devo-screen',nav==='devocional');
  const names={feed:'hábito novo',explore:'Explorar',search:'Pesquisar',bible:'Bíblia',saved:'Salvos',profile:'Perfil',settings:'Ajustes',devocional:'Devocional'};
  if(nav==='bible'){header.innerHTML='<button class="reader-top-name" data-act="pick">'+esc(bookName(book)+' '+chapter)+ico('chevron-down')+'</button><button class="translation-pill" data-act="translations" aria-label="Escolher tradução">'+esc(state.edition)+'</button><button class="header-icon" data-act="readerprefs" aria-label="Ajustes de leitura">Aa</button><button class="header-icon" data-act="focus" aria-label="Modo imersivo">'+ico('maximize-2')+'</button>'}
- else header.innerHTML=(['search','settings','devocional'].includes(nav)?'<button class="header-icon" data-act="back" aria-label="Voltar">'+ico('chevron-left')+'</button>':'')+'<div class="header-title '+(nav==='feed'?'brand':'')+'">'+(nav==='feed'?'<img class="brand-logo" src="/assets/logo.png" alt="hábito novo" width="936" height="316"><span class="brand-text">hábito<span> novo.</span></span>':names[nav])+'</div>'+(nav==='feed'?'<button class="header-icon" data-act="bg-sheet" aria-label="Personalizar">'+ico('palette')+'</button>':'')+(nav!=='search'?'<button class="header-icon" data-nav="search" aria-label="Pesquisar">'+ico('search')+'</button>':'')+(nav!=='settings'?'<button class="header-icon" data-nav="settings" aria-label="Ajustes">'+ico('settings-2')+'</button>':'');
+ else header.innerHTML=(['search','settings','devocional'].includes(nav)?'<button class="header-icon" data-act="back" aria-label="Voltar">'+ico('chevron-left')+'</button>':'')+'<div class="header-title">'+(nav==='feed'?'<button class="feed-where" id="feed-where" data-act="pick">'+esc(feedWhere())+ico('chevron-down')+'</button>':names[nav])+'</div>'+(nav==='feed'?'<button class="header-icon" data-act="bg-sheet" aria-label="Personalizar">'+ico('palette')+'</button>':'')+(nav!=='search'?'<button class="header-icon" data-nav="search" aria-label="Pesquisar">'+ico('search')+'</button>':'')+(nav!=='settings'?'<button class="header-icon" data-nav="settings" aria-label="Ajustes">'+ico('settings-2')+'</button>':'');
  dock.innerHTML=[['feed','house','Feed'],['explore','compass','Explorar'],['bible','book-open','Bíblia'],['saved','bookmark','Salvos'],['profile','user-round','Perfil']].map(([n,i,t])=>'<button data-nav="'+n+'" class="'+(n===(nav==='search'||nav==='devocional'?'explore':nav==='settings'?'profile':nav)?'active':'')+'">'+ico(i)+t+'</button>').join('');
  root.querySelector('.focus-toggle').innerHTML=ico('minimize-2');sheet.querySelector('[data-act=close]').innerHTML=ico('x');renderSelection();
 }
@@ -77,9 +77,7 @@ const PHOTOS=['/assets/coast.jpg','/assets/wheat.jpg',...Array.from({length:15},
 // Introdução curta do livro, antes do primeiro trecho de cada livro.
 function bookIntroHtml(first){const bi=bookIntros[first.book];return(first.chapter===1&&first.verse_start===1&&state.showStudy&&bi)?studyCard('intro','Sobre o livro',bi.title,bi.intro):''}
 function feedCard(g){const first=g[0],id=first.position,all=g.every(v=>readSet()[key(v)]),photo=first.verse_start===1&&first.chapter===1,photoPick=PHOTOS[((books.find(b=>b.code===first.book)?.canon_order||1)-1)%PHOTOS.length];
- // Ações, notas e marca de leitura ficam no último versículo do trecho, para aparecerem na tela de encaixe.
- const tail='<div class="actions"><button data-act="share-group" data-id="'+id+'" aria-label="Compartilhar">'+ico('send')+'</button><button data-act="open-position" data-id="'+id+'" aria-label="Abrir na Bíblia">'+ico('book-open')+'</button><button class="'+(annotation(first)?.favorite?'on':'')+'" data-act="favorite-position" data-id="'+id+'" aria-label="Salvar">'+ico('bookmark')+'</button></div><div class="caption">'+g.map(v=>annotation(v)?.note?'<div class="readsync">'+ico('notebook-pen')+'<span>'+esc(annotation(v).note)+'</span></div>':'').join('')+'</div>'+(all?readmarkHtml(id):'');
- const body=g.map((v,i)=>'<section class="vscreen" data-vs="'+v.position+'"><div class="verse-art">'+verseHtml(v,false)+'</div><div class="vref">— '+esc(reference(v))+'</div>'+(i===g.length-1?tail:'')+'</section>').join('');
+ const body=g.map((v,i)=>'<section class="vscreen" data-vs="'+v.position+'"><div class="verse-art">'+verseHtml(v,false)+'</div><div class="vref">— '+esc(reference(v))+'</div>'+'</section>').join('');
  return '<article data-group="'+id+'">'+(photo?'<div class="bookcover" style="background-image:linear-gradient(0deg,#06131fc2,#07162520 90%),url(\''+photoPick+'\')"><span>'+esc(bookName(first.book))+'</span></div>':'')+bookIntroHtml(first)+'<div class="textpost">'+body+'</div></article>'
 }
 function feedPage(){const n=readCount(),t=total(),percent=t?n/t*100:0;return '<div class="readingtop"><div class="progress-label"><button data-act="translations">'+esc(state.edition)+' '+ico('chevron-down')+'</button><small>Sua jornada · '+n.toLocaleString('pt-BR')+' / '+t.toLocaleString('pt-BR')+' versículos lidos</small></div><div class="track" style="margin:9px 0 0"><div style="width:'+percent+'%"></div></div>'+credit()+'</div>'+feedGroups.map(feedCard).join('')+(more?'<button class="feed-load" data-act="load-more" id="feed-more">Carregar próximos trechos</button>':'<div class="empty">Você chegou ao fim desta edição. '+(n===t?'Leitura concluída!':'Consulte sua jornada no Perfil.')+'</div>') }
@@ -91,15 +89,17 @@ const pct=(n,t)=>t?(n/t*100).toLocaleString('pt-BR',{maximumFractionDigits:2})+'
 // Feed: um versículo por tela. A barra lateral mostra os versículos do capítulo; o Explicar vale para o versículo em vista.
 let curVerse=null;
 const explainPill=document.createElement('button');explainPill.className='explain-pill';explainPill.dataset.act='explain-verse';explainPill.hidden=true;explainPill.innerHTML=ico('lightbulb')+'Explicar';phone.append(explainPill);
+// Ações do versículo na tela: coluna no canto inferior esquerdo, como na referência.
+const feedActions=document.createElement('div');feedActions.className='feed-actions';feedActions.hidden=true;phone.append(feedActions);
 // Capítulo completo para a barra do feed (a Bíblia já usa o mesmo endpoint). Enquanto carrega, usa só os versículos do feed.
 const chapCache=new Map(),chapPending=new Set();
 function chapterFor(v){const k=state.edition+':'+v.book+':'+v.chapter;if(chapCache.has(k))return chapCache.get(k);
  if(!chapPending.has(k)){chapPending.add(k);api('chapter',{edition:state.edition,book:v.book,chapter:v.chapter}).then(r=>{chapCache.set(k,r.verses);chapPending.delete(k);updateRail()}).catch(()=>chapPending.delete(k))}
  return null}
 function updateRail(){
- const hide=()=>{rail.hidden=true;explainPill.hidden=true;curVerse=null};
+ const hide=()=>{rail.hidden=true;explainPill.hidden=true;feedActions.hidden=true;curVerse=null};
  if(nav!=='feed'||!feedRows.length){hide();return}
- const probe=main.getBoundingClientRect().top+main.clientHeight*0.4;let cur=null;
+ const probe=main.getBoundingClientRect().top+main.clientHeight*0.5;let cur=null;
  for(const s of main.querySelectorAll('.vscreen')){if(s.getBoundingClientRect().top<=probe)cur=s}
  curVerse=cur?feedRows.find(v=>v.position===+cur.dataset.vs)||null:null;
  if(!curVerse){hide();return}
@@ -110,6 +110,7 @@ function updateRail(){
   rail.innerHTML='<div class="ticks">'+chap.map((v,i)=>'<i class="'+(done[i]==='1'?'on':'')+'"></i>').join('')+'<span class="rail-num rail-first"></span><span class="rail-num rail-last"></span><span class="rail-num rail-cur"></span></div>';
   rail.dataset.sig=sig;
  }
+ rail.hidden=false;
  const ticksEl=rail.querySelector('.ticks'),ticks=ticksEl.querySelectorAll('i');
  ticks.forEach(t=>t.classList.remove('cur'));
  const idx=chap.findIndex(v=>v.position===curVerse.position),tk=ticks[idx];
@@ -118,8 +119,16 @@ function updateRail(){
  place('.rail-first',first,first.offsetTop+first.offsetHeight/2,chap[0].verse_start);
  place('.rail-last',last,last.offsetTop+last.offsetHeight/2,chap.at(-1).verse_start);
  if(tk){tk.classList.add('cur');ticksEl.querySelector('.rail-cur').textContent=curVerse.verse_start;ticksEl.querySelector('.rail-cur').style.top=(tk.offsetTop+tk.offsetHeight/2)+'px'}
- rail.hidden=false;explainPill.hidden=false;
+ ticksEl.querySelector('.rail-first').hidden=idx===0;ticksEl.querySelector('.rail-last').hidden=idx===ticks.length-1;
+ explainPill.hidden=false;
+ const where=document.getElementById('feed-where');if(where){where.innerHTML=esc(bookName(curVerse.book)+' '+curVerse.chapter)+ico('chevron-down')}
+ const a=annotation(curVerse),asig=curVerse.position+':'+(a?.favorite?1:0)+(a?.note?1:0);
+ if(feedActions.dataset.sig!==asig){const b=(act,icon,label,on)=>'<button class="'+(on?'on':'')+'" data-act="'+act+'" data-id="'+curVerse.position+'" aria-label="'+label+'">'+ico(icon)+'</button>';
+  feedActions.innerHTML=b('favorite-position','heart','Salvar',a?.favorite)+b('note','message-circle','Anotar',a?.note)+b('share-verse','send','Compartilhar');feedActions.dataset.sig=asig}
+ feedActions.hidden=false;
 }
+// Nome do livro e capítulo no topo do feed (como na referência), atualizado ao rolar.
+function feedWhere(){const f=curVerse||feedRows[0];return f?bookName(f.book)+' '+f.chapter:''}
 main.addEventListener('scroll',updateRail,{passive:true});
 // Altura útil da área de leitura: cada versículo do feed ocupa a tela inteira, sem vizinho à vista.
 new ResizeObserver(()=>document.documentElement.style.setProperty('--feed-h',main.clientHeight+'px')).observe(main);
@@ -135,7 +144,7 @@ function paintFeedRead(){const n=readCount(),t=total(),el=main.querySelector('.p
 function markReadSilently(rows){const set=readSet(),now=new Date().toISOString();for(const v of rows){const k=key(v);if(!set[k])set[k]={position:v.position,extra:books.find(b=>b.code===v.book)?.section==='EXTRA',at:now}}
  let start=state.resume[state.edition]||0;for(const v of (feedEdition===state.edition?feedRows:[])){if(v.position<=start)continue;if(!set[key(v)])break;start=v.position}
  state.resume[state.edition]=start;persist();paintFeedRead();updateRail()}
-function autoRead(a){const id=+a.dataset.group,g=findGroup(id);if(!g||suppressed.has(id)||g.every(v=>readSet()[key(v)]))return;markReadSilently(g);(a.querySelector('.textpost .vscreen:last-child')||a).insertAdjacentHTML('beforeend',readmarkHtml(id))}
+function autoRead(a){const id=+a.dataset.group,g=findGroup(id);if(!g||suppressed.has(id)||g.every(v=>readSet()[key(v)]))return;markReadSilently(g)}
 function observeReads(){readTimers.forEach(clearTimeout);readTimers.clear();readObs?.disconnect();if(!('IntersectionObserver' in window))return;
  readObs=new IntersectionObserver(es=>{for(const e of es){const a=e.target,id=+a.dataset.group;if(e.isIntersecting){if(readTimers.has(a))continue;const g=findGroup(id);if(!g)continue;readTimers.set(a,setTimeout(()=>{readTimers.delete(a);autoRead(a)},dwellMs(g)))}else{clearTimeout(readTimers.get(a));readTimers.delete(a);suppressed.delete(id)}}},{root:main});
  main.querySelectorAll('article[data-group]').forEach(a=>readObs.observe(a))}
@@ -380,7 +389,7 @@ root.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b
  case'deselect':selected=[];renderPage(true);break;case'clear-highlight':for(const v of selected)updateAnnotation(v,{color:null});break;case'favorite-selected':{const on=!selected.every(v=>annotation(v)?.favorite);for(const v of selected)updateAnnotation(v,{favorite:on});break}
  case'note':note(position(n));break;case'save-note':{const val=sheet.querySelector('#note-value').value.trim();updateAnnotation(position(n),{note:val});closeSheet();selected=[];renderPage(true);break}
  case'prev-chapter':case'next-chapter':{const i=books.findIndex(x=>x.code===book);if(act==='next-chapter'){if(chapter<books[i].chapters)chapter++;else if(i+1<books.length){book=books[i+1].code;chapter=1}}else{if(chapter>1)chapter--;else if(i>0){book=books[i-1].code;chapter=books[i-1].chapters}}await go('bible');break}
- case'share-group':await shareCardSheet(findGroup(n)||[]);break;
+ case'share-group':await shareCardSheet(findGroup(n)||[]);break;case'share-verse':if(curVerse)await shareCardSheet([curVerse]);break;
  case'assist-selected':if(selected.length)assistSheet(sortedSel());break;
  case'assist-run':await runAssist(b.dataset.id);break;
  case'assist-back':openSheet('Assistente Bíblico','<p class="assist-intro">'+esc(assistCtx?.ref||'')+'</p>'+assistOptions());break;

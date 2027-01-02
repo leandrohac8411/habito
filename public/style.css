@@ -416,6 +416,7 @@
 #app .bg-choice button.on .bg-swatch{outline:2px solid var(--accent);outline-offset:2px}
 @media(max-width:350px){#app .bg-choice{grid-template-columns:repeat(3,1fr)}}
 /* Leitura automática: marca discreta, só aparece quando o trecho já foi registrado */
+#app .feed-where{display:inline-flex;align-items:center;padding:9px 16px;border-radius:22px;background:var(--glass,var(--card));border:1px solid var(--line);font:600 15px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--fg);white-space:nowrap}
 #app .readmark{display:flex;align-items:center;gap:5px;margin:2px 19px 0 auto;padding:6px 2px;font-size:11px;color:var(--soft)}
 #app .readmark svg{width:13px;height:13px;color:#35764e}
 /* Lista de livros: progresso ao lado do nome */
@@ -424,3 +425,31 @@
 #app .phone.compact header{min-height:56px;padding-top:max(8px,env(safe-area-inset-top));padding-bottom:6px;transition:min-height .2s,padding .2s}
 #app .phone.compact .brand .brand-logo{height:30px}
 #app .phone.compact .header-icon{height:34px}
+/* Feed igual à referência: topo flutuante, barra fina, ícones no canto e versículo no meio da tela */
+#app .phone.feed-mode header{position:absolute;top:0;left:0;right:0;z-index:5;background:transparent;min-height:0;padding:max(14px,env(safe-area-inset-top)) 14px 8px;gap:8px;border:0;pointer-events:none}
+#app .phone.feed-mode header>*{pointer-events:auto}
+#app .phone.feed-mode header .header-icon{width:40px;height:40px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+#app .phone.feed-mode header [data-act=bg-sheet]{order:1}
+#app .phone.feed-mode header [data-nav=settings]{order:2}
+#app .phone.feed-mode header [data-nav=search]{order:3;margin-left:auto}
+#app .phone.feed-mode header .header-title{order:4;flex:none}
+#app .phone.feed-mode .feed-where{height:40px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+#app .phone.feed-mode main{scroll-padding-bottom:0}
+#app .phone.feed-mode .readingtop{display:none}
+#app .phone.feed-mode article{padding:0}
+#app .phone.feed-mode .textpost{padding:0 24px}
+#app .phone.feed-mode .textpost .vscreen{min-height:var(--feed-h,100dvh);padding:84px 14px 84px}
+#app .phone.feed-mode .textpost .vscreen .verse-art{font-size:24px;font-weight:700;line-height:1.42;letter-spacing:-.2px}
+#app .phone.feed-mode .feed-rail{top:100px;bottom:170px;right:4px;width:34px}
+#app .phone.feed-mode .feed-rail .ticks{align-items:flex-end;gap:3px}
+#app .phone.feed-mode .feed-rail .ticks i{width:3px;background:var(--fg);opacity:.16;margin:0}
+#app .phone.feed-mode .feed-rail .ticks i.on{opacity:.45}
+#app .phone.feed-mode .feed-rail .ticks i.cur{flex:0 0 18px;width:5px;opacity:1}
+#app .phone.feed-mode .feed-rail .rail-num{right:13px;font-size:11px;font-weight:400;color:var(--soft)}
+#app .phone.feed-mode .feed-rail .rail-cur{right:13px;font-size:13px;font-weight:700;color:var(--fg)}
+#app .feed-actions{position:absolute;left:18px;bottom:calc(max(13px,env(safe-area-inset-bottom)) + 88px);z-index:6;display:flex;flex-direction:column;gap:10px}
+#app .feed-actions[hidden]{display:none}
+#app .feed-actions button{width:38px;height:38px;display:grid;place-items:center;color:var(--fg)}
+#app .feed-actions svg{width:27px;height:27px;stroke-width:1.6}
+#app .feed-actions .on svg{fill:currentColor}
+#app .feed-where svg{width:15px;height:15px;margin-left:6px;opacity:.6}
