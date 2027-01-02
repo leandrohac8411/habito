@@ -11,7 +11,8 @@
 #app .header-icon{width:35px;height:38px;display:grid;place-items:center;border-radius:50%}
 #app .header-icon svg{width:22px;height:22px;stroke-width:1.7}
 #app .header-icon:active{background:var(--card)}
-#app main{overflow:auto;scrollbar-width:none;flex:1;overscroll-behavior:contain;padding-bottom:105px;scroll-snap-type:y proximity}
+#app main{overflow:auto;scrollbar-width:none;flex:1;overscroll-behavior:contain;padding-bottom:105px;scroll-snap-type:y mandatory}
+#app .bookcover,#app article>.study-card.intro{scroll-snap-align:start}
 #app .content{padding:5px 19px 15px}
 #app .dock{position:absolute;left:12px;right:12px;bottom:13px;height:68px;z-index:10;display:flex;align-items:center;padding:5px 6px;gap:2px;border-radius:35px;background:linear-gradient(145deg,var(--glassTop),var(--glass) 45%,var(--glass));border:1px solid var(--stroke);backdrop-filter:blur(25px) saturate(205%);-webkit-backdrop-filter:blur(25px) saturate(205%);box-shadow:0 10px 27px #0003,inset 0 1.5px 2px #ffffffa8,inset 0 -1px 2px #ffffff48}
 #app .dock:before{content:"";position:absolute;left:7%;right:7%;top:0;height:1px;background:linear-gradient(90deg,transparent,#fff,transparent);pointer-events:none}
@@ -386,12 +387,20 @@
 #app .feed-rail .ticks i{flex:1;min-height:1px;max-height:6px;width:3px;border-radius:2px;background:var(--line)}
 #app .feed-rail .ticks i.on{background:var(--accent)}
 #app .feed-rail .ticks i.cur{width:6px;background:var(--fg)}
+/* Barra do feed, como na foto: todos os versículos do capítulo, do 1 ao último */
+#app .feed-rail{top:118px;bottom:150px;right:8px;width:34px;gap:0}
+#app .feed-rail .ticks{position:relative;margin-top:0;width:100%;gap:0}
+#app .feed-rail .ticks i{flex:1 1 0;min-height:3px;max-height:none;width:3px;border-radius:2px;background:var(--soft);opacity:.35}
+#app .feed-rail .ticks i.on{opacity:.9;background:var(--fg)}
+#app .feed-rail .ticks i.cur{flex:0 0 22px;width:5px;opacity:1;background:var(--fg);margin:2px 0}
+#app .feed-rail .rail-num{position:absolute;right:22px;transform:translateY(-50%);font-size:11px;line-height:1;color:var(--soft);pointer-events:none}
+#app .feed-rail .rail-cur{right:22px;font-size:15px;font-weight:700;color:var(--fg)}
 /* Feed: trecho centralizado, referência embaixo, botão Explicar */
 #app .textpost{text-align:center}
 #app .textpost .verse-art{font-size:25px;line-height:1.45}
 #app .textpost .imgref{margin:14px 0 0;color:var(--soft);font-size:12px}
 /* Um versículo por tela */
-#app .vscreen{min-height:62dvh;display:flex;flex-direction:column;justify-content:center;padding:18px 0 26px;scroll-snap-align:center;scroll-snap-stop:normal}
+#app .vscreen{min-height:62dvh;display:flex;flex-direction:column;justify-content:center;padding:18px 0 26px;scroll-snap-align:center;scroll-snap-stop:always}
 #app .textpost .vscreen .verse-art{font-size:27px;line-height:1.42;letter-spacing:-.3px}
 #app .vscreen .vref{font-size:13px;color:var(--soft);margin-top:18px}
 #app .explain-pill{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(max(13px,env(safe-area-inset-bottom)) + 84px);z-index:6;display:flex;align-items:center;gap:8px;padding:11px 20px;border-radius:999px;font-size:15px;font-weight:650;color:var(--fg);background:linear-gradient(145deg,var(--glassTop),var(--glass));backdrop-filter:blur(22px) saturate(180%);-webkit-backdrop-filter:blur(22px) saturate(180%);border:1px solid var(--stroke);box-shadow:0 8px 24px #0003,inset 0 1px 0 #ffffff55}

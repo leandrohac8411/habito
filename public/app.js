@@ -77,8 +77,10 @@ const PHOTOS=['/assets/coast.jpg','/assets/wheat.jpg',...Array.from({length:15},
 // Introdução curta do livro, antes do primeiro trecho de cada livro.
 function bookIntroHtml(first){const bi=bookIntros[first.book];return(first.chapter===1&&first.verse_start===1&&state.showStudy&&bi)?studyCard('intro','Sobre o livro',bi.title,bi.intro):''}
 function feedCard(g){const first=g[0],id=first.position,all=g.every(v=>readSet()[key(v)]),photo=first.verse_start===1&&first.chapter===1,photoPick=PHOTOS[((books.find(b=>b.code===first.book)?.canon_order||1)-1)%PHOTOS.length];
- const body=g.map(v=>'<section class="vscreen" data-vs="'+v.position+'"><div class="verse-art">'+verseHtml(v,false)+'</div><div class="vref">— '+esc(reference(v))+'</div></section>').join('');
- return '<article data-group="'+id+'">'+(photo?'<div class="bookcover" style="background-image:linear-gradient(0deg,#06131fc2,#07162520 90%),url(\''+photoPick+'\')"><span>'+esc(bookName(first.book))+'</span></div>':'')+bookIntroHtml(first)+'<div class="textpost">'+body+'</div><div class="actions"><button data-act="share-group" data-id="'+id+'" aria-label="Compartilhar">'+ico('send')+'</button><button data-act="open-position" data-id="'+id+'" aria-label="Abrir na Bíblia">'+ico('book-open')+'</button><button class="'+(annotation(first)?.favorite?'on':'')+'" data-act="favorite-position" data-id="'+id+'" aria-label="Salvar">'+ico('bookmark')+'</button></div><div class="caption">'+g.map(v=>annotation(v)?.note?'<div class="readsync">'+ico('notebook-pen')+'<span>'+esc(annotation(v).note)+'</span></div>':'').join('')+'</div>'+(all?readmarkHtml(id):'')+'</article>'
+ // Ações, notas e marca de leitura ficam no último versículo do trecho, para aparecerem na tela de encaixe.
+ const tail='<div class="actions"><button data-act="share-group" data-id="'+id+'" aria-label="Compartilhar">'+ico('send')+'</button><button data-act="open-position" data-id="'+id+'" aria-label="Abrir na Bíblia">'+ico('book-open')+'</button><button class="'+(annotation(first)?.favorite?'on':'')+'" data-act="favorite-position" data-id="'+id+'" aria-label="Salvar">'+ico('bookmark')+'</button></div><div class="caption">'+g.map(v=>annotation(v)?.note?'<div class="readsync">'+ico('notebook-pen')+'<span>'+esc(annotation(v).note)+'</span></div>':'').join('')+'</div>'+(all?readmarkHtml(id):'');
+ const body=g.map((v,i)=>'<section class="vscreen" data-vs="'+v.position+'"><div class="verse-art">'+verseHtml(v,false)+'</div><div class="vref">— '+esc(reference(v))+'</div>'+(i===g.length-1?tail:'')+'</section>').join('');
+ return '<article data-group="'+id+'">'+(photo?'<div class="bookcover" style="background-image:linear-gradient(0deg,#06131fc2,#07162520 90%),url(\''+photoPick+'\')"><span>'+esc(bookName(first.book))+'</span></div>':'')+bookIntroHtml(first)+'<div class="textpost">'+body+'</div></article>'
 }
 function feedPage(){const n=readCount(),t=total(),percent=t?n/t*100:0;return '<div class="readingtop"><div class="progress-label"><button data-act="translations">'+esc(state.edition)+' '+ico('chevron-down')+'</button><small>Sua jornada · '+n.toLocaleString('pt-BR')+' / '+t.toLocaleString('pt-BR')+' versículos lidos</small></div><div class="track" style="margin:9px 0 0"><div style="width:'+percent+'%"></div></div>'+credit()+'</div>'+feedGroups.map(feedCard).join('')+(more?'<button class="feed-load" data-act="load-more" id="feed-more">Carregar próximos trechos</button>':'<div class="empty">Você chegou ao fim desta edição. '+(n===t?'Leitura concluída!':'Consulte sua jornada no Perfil.')+'</div>') }
 function observeFeed(){feedObserver?.disconnect();const b=main.querySelector('#feed-more');if(b&&'IntersectionObserver'in window){feedObserver=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)&&!loading)loadFeed()},{root:main,rootMargin:'250px'});feedObserver.observe(b)}}
@@ -89,6 +91,11 @@ const pct=(n,t)=>t?(n/t*100).toLocaleString('pt-BR',{maximumFractionDigits:2})+'
 // Feed: um versículo por tela. A barra lateral mostra os versículos do capítulo; o Explicar vale para o versículo em vista.
 let curVerse=null;
 const explainPill=document.createElement('button');explainPill.className='explain-pill';explainPill.dataset.act='explain-verse';explainPill.hidden=true;explainPill.innerHTML=ico('lightbulb')+'Explicar';phone.append(explainPill);
+// Capítulo completo para a barra do feed (a Bíblia já usa o mesmo endpoint). Enquanto carrega, usa só os versículos do feed.
+const chapCache=new Map(),chapPending=new Set();
+function chapterFor(v){const k=state.edition+':'+v.book+':'+v.chapter;if(chapCache.has(k))return chapCache.get(k);
+ if(!chapPending.has(k)){chapPending.add(k);api('chapter',{edition:state.edition,book:v.book,chapter:v.chapter}).then(r=>{chapCache.set(k,r.verses);chapPending.delete(k);updateRail()}).catch(()=>chapPending.delete(k))}
+ return null}
 function updateRail(){
  const hide=()=>{rail.hidden=true;explainPill.hidden=true;curVerse=null};
  if(nav!=='feed'||!feedRows.length){hide();return}
@@ -96,15 +103,21 @@ function updateRail(){
  for(const s of main.querySelectorAll('.vscreen')){if(s.getBoundingClientRect().top<=probe)cur=s}
  curVerse=cur?feedRows.find(v=>v.position===+cur.dataset.vs)||null:null;
  if(!curVerse){hide();return}
- const chap=feedRows.filter(v=>v.book===curVerse.book&&v.chapter===curVerse.chapter);
+ const chap=chapterFor(curVerse)||feedRows.filter(v=>v.book===curVerse.book&&v.chapter===curVerse.chapter);
  const done=chap.map(v=>readSet()[key(v)]?1:0).join('');
  const sig=curVerse.book+':'+curVerse.chapter+':'+chap.length+':'+done;
  if(rail.dataset.sig!==sig){
-  rail.innerHTML='<b>'+esc(curVerse.book)+'</b><em>cap. '+curVerse.chapter+'</em><div class="ticks">'+chap.map((v,i)=>'<i class="'+(done[i]==='1'?'on':'')+'"></i>').join('')+'</div>';
+  rail.innerHTML='<div class="ticks">'+chap.map((v,i)=>'<i class="'+(done[i]==='1'?'on':'')+'"></i>').join('')+'<span class="rail-num rail-first"></span><span class="rail-num rail-last"></span><span class="rail-num rail-cur"></span></div>';
   rail.dataset.sig=sig;
  }
- rail.querySelectorAll('.cur').forEach(el=>el.classList.remove('cur'));
- rail.querySelectorAll('.ticks i')[chap.indexOf(curVerse)]?.classList.add('cur');
+ const ticksEl=rail.querySelector('.ticks'),ticks=ticksEl.querySelectorAll('i');
+ ticks.forEach(t=>t.classList.remove('cur'));
+ const idx=chap.findIndex(v=>v.position===curVerse.position),tk=ticks[idx];
+ const first=ticks[0],last=ticks[ticks.length-1];
+ const place=(sel,el,pos,num)=>{const s=ticksEl.querySelector(sel);if(!s||!el)return;s.textContent=num;s.style.top=pos+'px'};
+ place('.rail-first',first,first.offsetTop+first.offsetHeight/2,chap[0].verse_start);
+ place('.rail-last',last,last.offsetTop+last.offsetHeight/2,chap.at(-1).verse_start);
+ if(tk){tk.classList.add('cur');ticksEl.querySelector('.rail-cur').textContent=curVerse.verse_start;ticksEl.querySelector('.rail-cur').style.top=(tk.offsetTop+tk.offsetHeight/2)+'px'}
  rail.hidden=false;explainPill.hidden=false;
 }
 main.addEventListener('scroll',updateRail,{passive:true});
@@ -120,7 +133,7 @@ function paintFeedRead(){const n=readCount(),t=total(),el=main.querySelector('.p
 function markReadSilently(rows){const set=readSet(),now=new Date().toISOString();for(const v of rows){const k=key(v);if(!set[k])set[k]={position:v.position,extra:books.find(b=>b.code===v.book)?.section==='EXTRA',at:now}}
  let start=state.resume[state.edition]||0;for(const v of (feedEdition===state.edition?feedRows:[])){if(v.position<=start)continue;if(!set[key(v)])break;start=v.position}
  state.resume[state.edition]=start;persist();paintFeedRead();updateRail()}
-function autoRead(a){const id=+a.dataset.group,g=findGroup(id);if(!g||suppressed.has(id)||g.every(v=>readSet()[key(v)]))return;markReadSilently(g);a.insertAdjacentHTML('beforeend',readmarkHtml(id))}
+function autoRead(a){const id=+a.dataset.group,g=findGroup(id);if(!g||suppressed.has(id)||g.every(v=>readSet()[key(v)]))return;markReadSilently(g);(a.querySelector('.textpost .vscreen:last-child')||a).insertAdjacentHTML('beforeend',readmarkHtml(id))}
 function observeReads(){readTimers.forEach(clearTimeout);readTimers.clear();readObs?.disconnect();if(!('IntersectionObserver' in window))return;
  readObs=new IntersectionObserver(es=>{for(const e of es){const a=e.target,id=+a.dataset.group;if(e.isIntersecting){if(readTimers.has(a))continue;const g=findGroup(id);if(!g)continue;readTimers.set(a,setTimeout(()=>{readTimers.delete(a);autoRead(a)},dwellMs(g)))}else{clearTimeout(readTimers.get(a));readTimers.delete(a);suppressed.delete(id)}}},{root:main});
  main.querySelectorAll('article[data-group]').forEach(a=>readObs.observe(a))}
