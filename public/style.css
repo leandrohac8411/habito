@@ -453,3 +453,7 @@
 #app .feed-actions svg{width:27px;height:27px;stroke-width:1.6}
 #app .feed-actions .on svg{fill:currentColor}
 #app .feed-where svg{width:15px;height:15px;margin-left:6px;opacity:.6}
+/* Paleta com miniaturas grandes; sombra leve para o texto sobre foto */
+#app .bg-choice{grid-template-columns:repeat(3,1fr);gap:12px 10px}
+#app .bg-swatch{height:auto;aspect-ratio:3/4;border-radius:14px;display:grid;place-items:center;font:700 20px Georgia,serif}
+#app .phone.bg-image main,#app .phone.bg-image .feed-actions,#app .phone.bg-image .feed-rail{text-shadow:0 1px 8px rgba(0,0,0,.35)}
