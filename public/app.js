@@ -121,6 +121,8 @@ function updateRail(){
  rail.hidden=false;explainPill.hidden=false;
 }
 main.addEventListener('scroll',updateRail,{passive:true});
+// Altura útil da área de leitura: cada versículo do feed ocupa a tela inteira, sem vizinho à vista.
+new ResizeObserver(()=>document.documentElement.style.setProperty('--feed-h',main.clientHeight+'px')).observe(main);
 // Lista de livros com progresso por livro (perfil).
 const BOOK_GROUPS=[['OT','Antigo Testamento'],['NT','Novo Testamento'],['EXTRA','Livros adicionais']];
 function booksHtml(){const {byBook}=readCounts();return BOOK_GROUPS.filter(([s])=>s!=='EXTRA'||state.extras).map(([s,title])=>{const list=books.filter(b=>b.section===s);if(!list.length)return'';return '<div class="sectiontitle">'+title+'</div>'+list.map(b=>{const n=byBook[b.code]||0,done=n>=b.rows;return '<button class="line" data-act="book-open" data-id="'+esc(b.code)+'"><span class="linetext"><strong>'+esc(b.name)+'</strong><small>'+b.chapters+' capítulos</small></span><span class="bk-pct">'+(done?'✓':pct(n,b.rows))+'</span></button>'}).join('')}).join('')}
